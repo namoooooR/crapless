@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1b6b4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Crapless">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light}
 html{background:var(--bg)}
 body{margin:0;font:14px system-ui,sans-serif;min-height:100vh}
 img{max-width:100%}
@@ -228,6 +228,27 @@ img{max-width:100%}
     .say .v { font-size: 23px; }
   }
 
+
+  /* ---- info dock: always-visible tabs under the answer field; the keypad slides over it ---- */
+  .info { flex: none; height: 206px; margin-top: 6px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .itabs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .itab { border: 0; background: none; color: var(--muted); font: 600 13px var(--body); padding: 9px 2px; border-radius: 9px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; touch-action: manipulation; }
+  .itab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+  .ipane { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 2px 6px; }
+  .ipane > [hidden] { display: none; }
+  .ipane .grp { margin: 0 0 8px; }
+  .ipane .stats { display: flex; gap: 6px; }
+  .ipane .tile { flex: 1 1 0; }
+  .ipane .seg { display: flex; width: 100%; }
+  .ipane .seg button { flex: 1 1 0; }
+  .ipane .seg button[data-v="0"] { flex: 2.2 1 0; }
+  .ipane .tile { padding: 8px 8px; min-width: 0; }
+  .ipane .tile dd { font-size: 17px; }
+  .ipane .tile dt { font-size: 10px; letter-spacing: .04em; }
+  .ipane .seg button { padding-left: 0; padding-right: 0; min-width: 0; }
+  .ipane .seg button[data-v="0"] { font-size: 11px; }
+  .slip .row { display: none !important; }
+
   /* ---- step 2: one-screen trainer, boards, sheets ---- */
   html.in-trainer, html.in-trainer body { height: 100%; overflow: hidden; }
   html.in-trainer body { padding-block: 6px 10px; }
@@ -401,6 +422,43 @@ img{max-width:100%}
   .lvbox { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--field); font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 10px; }
   .lvbox .seg { width: 100%; } .lvbox .seg button { flex: 1 1 auto; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.nbox .buytag{transform:translate(-50%,-50%)!important;padding:4px 10px 3px!important;border-radius:10px!important;background:linear-gradient(180deg,#F4E37A 0%,#DDBB3C 100%)!important;color:#1b1608!important;font:800 11px/1 var(--display)!important;letter-spacing:.1em!important;border:1px solid rgba(60,45,0,.55);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);z-index:6!important}.nlines{overflow:visible}.felt{overflow:hidden!important}.nfit{overflow:visible!important}.pairs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.pb3{--pc:rgba(255,255,255,.6)}
+.pb3 .hop3{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(8,18px);gap:3px}
+.pb3 .c3{position:relative;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--pc);border-radius:3px;background:rgba(0,0,0,.16);color:var(--felt-ink)}
+.pb3 .c3.dim{opacity:1}
+.pb3 .c3.on{background:rgba(255,255,255,.15);border-color:var(--felt-gold);border-width:2px}
+.pb3 .c3.red{outline:1px solid #FF2A1F;outline-offset:-3px}
+.pb3 .dd3{display:inline-flex;gap:3px;line-height:0}
+.pb3 .a7bar{grid-column:2 / 5;grid-row:7 / span 2}
+.pb3 .lb{font:800 18px 'Roboto Condensed','Fira Sans Condensed',var(--display),sans-serif;letter-spacing:.18em;color:var(--felt-gold)}
+.pb3 .hh3{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:3px}
+.pb3 .hh3 .c3{height:38px;flex-direction:column;gap:3px}
+.pb3 .hl3{font:700 8px var(--display);letter-spacing:.08em}
+.pb3 .horn3{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px}
+.pb3 .horn3 .hn{height:62px}
+.pb3 .plq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:3px 10px 2px;border-radius:3px;background:#F4F1E6;color:var(--felt-deep,#1f6a47);border:1px solid #bdb8a4;box-shadow:0 2px 6px rgba(0,0,0,.45);font:800 10px/1.05 'Roboto Condensed','Fira Sans Condensed',var(--display),sans-serif;letter-spacing:.06em;text-align:center;z-index:2}
+.pb3 .plq.dim{opacity:1}.pb3 .plq.on{outline:2px solid var(--felt-gold)}
+.pb3 .crb{height:26px;margin-top:3px}.pb3 .crb .lb{font-size:13px}
+.pb3 .two3{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px}.pb3 .lbb{height:38px}.pb3 .lbb .lb{font-size:17px}
+.pb3 .a7bar{height:auto}
+.pb3 .bd3{position:absolute;z-index:5;line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+.pb3 .bd3 .chip{width:26px;height:26px}
+.pb3 .bd3.m{left:50%;top:50%;transform:translate(-50%,-50%)}
+.pb3 .bd3.hl{left:10px;top:50%;transform:translateY(-50%)}
+.pb3 .bd3.hr{right:10px;top:50%;transform:translateY(-50%)}
+.pb3 .bd3.a7{left:40px;top:50%;transform:translateY(-50%)}
+.pb3 .crb .bd3 .chip{width:22px;height:22px}
+.pb3 .bd3.wl{left:12px;top:50%;transform:translateY(-50%)}
+.pb3 .bd3.cr{right:24px;top:50%;transform:translateY(-50%)}
+.pb3 .plq .bd3.m{z-index:9}
+.felt.phead #sitno{display:none}.felt.phead .felt-head{justify-content:center}.felt.phead #cattag{margin:0 auto;text-align:center}
+.dock{padding-bottom:15px!important}
+.topbar{grid-template-columns:34px minmax(0,1fr) 34px!important}.topbar .ibtn{width:34px!important;min-height:34px!important;height:34px!important}
+.qrow{min-height:34px!important}.qrow .die{width:34px!important;height:34px!important}
+html.in-trainer #trainer{gap:4px!important}html.in-trainer body{padding-block:2px 10px!important}
+#form{margin-bottom:6px!important}.info{margin-top:-2px!important}
+.felt.phead .felt-head{display:none!important}.felt.phead{padding:12px 7px 7px!important;gap:0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -473,6 +531,21 @@ img{max-width:100%}
         </div>
       </form>
       <p class="note err" id="err" role="alert" hidden></p>
+    </section>
+
+    <section class="info" id="info" aria-label="Info">
+      <div class="itabs" role="tablist" id="itabs">
+        <button type="button" class="itab" role="tab" data-tab="setup" id="itSetup"></button>
+        <button type="button" class="itab" role="tab" data-tab="stats" id="itStats"></button>
+        <button type="button" class="itab" role="tab" data-tab="weak" id="itWeak"></button>
+        <button type="button" class="itab" role="tab" data-tab="rules" id="itRules"></button>
+      </div>
+      <div class="ipane" id="ipane">
+        <div id="pnSetup"></div>
+        <div id="pnStats" hidden></div>
+        <div id="pnWeak" hidden></div>
+        <div id="pnRules" hidden></div>
+      </div>
     </section>
   </div>
 </main>
@@ -723,6 +796,7 @@ img{max-width:100%}
   }
 
   /* number payouts: one number (or the pass line), one to nine players, paid in table order */
+  const fN = list => { const pr = settings.pairs || []; const f = list.filter(x => !pr.length || pr.indexOf(Math.min(x, 14 - x)) >= 0); return f.length ? f : list; };
   function genNumbers(kinds, T, lv, payMode, np) {
     np = np === 0 ? 1 + Math.floor(Math.random() * 9) : Math.max(1, Math.min(9, Math.floor(np) || 1));
     let kind = pick(kinds);
@@ -730,7 +804,7 @@ img{max-width:100%}
     let n, players = [], comeout = false;
     if (kind === 'pass') {
       comeout = Math.random() < 0.12;
-      n = comeout ? 7 : pick(ALLN);
+      n = comeout ? 7 : pick(fN(ALLN));
       slots.sort((x, y) => x - y).forEach(pos => {
         const flat = randFlat(T, lv);
         if (comeout) { players.push({ type: 'pass', pos: pos, flat: flat, total: flat, comeout: true }); return; }
@@ -738,7 +812,7 @@ img{max-width:100%}
         players.push({ type: 'pass', pos: pos, flat: flat, odds: odds, ratio: r, oddsWin: oddsWin, total: oddsWin + flat });
       });
     } else {
-      n = pick(kind === 'buy' ? BUYN : ALLN);
+      n = pick(fN(kind === 'buy' ? BUYN : ALLN));
       /* on 2, 3, 4, 10, 11, 12 real players buy far more often than they place */
       if (kind === 'place' && BUYN.indexOf(n) >= 0 && kinds.indexOf('buy') >= 0 && Math.random() < 0.8) kind = 'buy';
       const types = kinds.filter(k => k !== 'pass' && (k !== 'buy' || BUYN.indexOf(n) >= 0));
@@ -883,7 +957,7 @@ img{max-width:100%}
       title: 'Crapless trainer',
       lede: 'Crapless craps with your casino’s rules. Work out the amounts, check your answer and open the hint when you need it.',
       pick: 'Choose a trainer',
-      inst_btn: 'Install on your device', inst_title: 'Install the app',
+      tab_setup: 'Setup', tab_stats: 'Stats', tab_weak: 'Weak spots', tab_rules: 'Rules', inst_btn: 'Install on your device', inst_title: 'Install the app',
       inst_intro: 'Open this page once with internet. After that it works offline, full screen, like an app.',
       inst_ios: 'iPhone / iPad (Safari)', inst_ios_s: '<li>Open the link in <b>Safari</b> (not inside Messenger or another app).</li><li>Tap <b>Share</b> (square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Start it from the new icon.</li>',
       inst_and: 'Android (Chrome)', inst_and_s: '<li>Open the link in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Start it from the new icon.</li>',
@@ -909,7 +983,7 @@ img{max-width:100%}
       q_come: 'The shooter rolls {n}. How much do you pay on the come bet?',
       q_pass: 'The shooter rolls {n}. How much do you pay on the pass line?',
       q_comeout: 'Come-out roll: {n}. How much do you pay?',
-      q_pay: 'The shooter rolls {n}. Pay every bet, in table order.', set_players: 'Players on the number', pl_one: '1 player', pl_many: '{n} players', pl_random: 'Random', skip: 'Skip', show_answer: 'Show answer', peek_note: 'The answer was shown, so this one is not counted.',
+      q_pay: 'The shooter rolls {n}. Pay every bet, in table order.', set_players: 'Players on the number', set_pairs: 'Number pairs', pl_one: '1 player', pl_many: '{n} players', pl_random: 'Random', skip: 'Skip', show_answer: 'Show answer', peek_note: 'The answer was shown, so this one is not counted.',
       qtitle: 'Question', menu: 'Menu', close: 'Close', cap_numbers: 'Crapless numbers',
       q_hopStack: 'The shooter rolls {n}. The player keeps all the same hops up. How much do you pay?',
       set_title: 'Settings', set_table: 'Table minimum', set_level: 'Difficulty', set_timer: 'Timer',
@@ -975,7 +1049,7 @@ img{max-width:100%}
       title: 'Crapless trainer',
       lede: 'Crapless craps selon les règles de votre casino. Calculez les montants, vérifiez votre réponse et ouvrez l’indice au besoin.',
       pick: 'Choisissez un entraînement',
-      inst_btn: 'Installer sur votre appareil', inst_title: 'Installer l’application',
+      tab_setup: 'Réglages', tab_stats: 'Stats', tab_weak: 'Points faibles', tab_rules: 'Règles', inst_btn: 'Installer sur votre appareil', inst_title: 'Installer l’application',
       inst_intro: 'Ouvrez cette page une fois avec Internet. Ensuite elle fonctionne hors ligne, en plein écran, comme une application.',
       inst_ios: 'iPhone / iPad (Safari)', inst_ios_s: '<li>Ouvrez le lien dans <b>Safari</b> (pas dans Messenger ni une autre application).</li><li>Touchez <b>Partager</b> (carré avec une flèche), puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li><li>Lancez l’application depuis la nouvelle icône.</li>',
       inst_and: 'Android (Chrome)', inst_and_s: '<li>Ouvrez le lien dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b>, puis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</li><li>Lancez l’application depuis la nouvelle icône.</li>',
@@ -1001,7 +1075,7 @@ img{max-width:100%}
       q_come: 'Le tireur obtient {n}. Combien payez-vous sur le come bet?',
       q_pass: 'Le tireur obtient {n}. Combien payez-vous sur la pass line?',
       q_comeout: 'Lancer de come-out : {n}. Combien payez-vous?',
-      q_pay: 'Le tireur obtient {n}. Payez chaque mise, dans l’ordre de la table.', set_players: 'Joueurs sur le numéro', pl_one: '1 joueur', pl_many: '{n} joueurs', pl_random: 'Aléatoire', skip: 'Passer', show_answer: 'Voir la réponse', peek_note: 'La réponse a été affichée, cette question n’est pas comptée.',
+      q_pay: 'Le tireur obtient {n}. Payez chaque mise, dans l’ordre de la table.', set_players: 'Joueurs sur le numéro', set_pairs: 'Paires de numéros', pl_one: '1 joueur', pl_many: '{n} joueurs', pl_random: 'Aléatoire', skip: 'Passer', show_answer: 'Voir la réponse', peek_note: 'La réponse a été affichée, cette question n’est pas comptée.',
       qtitle: 'Question', menu: 'Menu', close: 'Fermer', cap_numbers: 'Numéros crapless',
       q_hopStack: 'Le tireur obtient {n}. Le joueur garde tous les mêmes hops. Combien payez-vous?',
       set_title: 'Paramètres', set_table: 'Mise minimale de la table', set_level: 'Difficulté', set_timer: 'Minuterie',
@@ -1072,12 +1146,13 @@ img{max-width:100%}
 
   const THEMES = ['auto', 'light', 'dark'], PALETTES = ['green', 'blue', 'burgundy', 'black'];
   const SWATCH = {"green": "#1E6B46", "blue": "#1F5E94", "burgundy": "#7A2234", "black": "#2B2C31"};
-  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 2, timer: 0, layoutMode: 'steps', payMode: 'total', players: 3, base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
+  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 1, timer: 0, layoutMode: 'steps', payMode: 'total', players: 0, base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
   Object.keys(KINDS).forEach(tr => KINDS[tr].forEach(k => { DEF.cats[k] = true; }));
   const savedS = lsGet('craps-trainer-v2-settings') || {};
   const settings = Object.assign({}, DEF, savedS, { cats: Object.assign({}, DEF.cats, savedS.cats || {}), cus: Object.assign({}, DEF.cus, savedS.cus || {}) });
   if (TABLES.indexOf(settings.table) < 0) settings.table = 25;
   if (!(settings.level >= 1 && settings.level <= 5)) settings.level = 2;
+  if (!Array.isArray(settings.pairs)) settings.pairs = [];
   if (MAXES.indexOf(settings.tmax) < 0) settings.tmax = 0;
   { const pv = Math.floor(Number(settings.players)); settings.players = pv === 0 ? 0 : Math.max(1, Math.min(9, pv || 3)); }
   settings.base = Number(settings.base) === 3 ? 3 : 2;
@@ -1214,7 +1289,7 @@ img{max-width:100%}
   const nt_old_unused = (a, x, y, S, z) => '<span class="nt" style="left:' + (mx(x) - S / 2).toFixed(1) + 'px;top:' + (y - S / 2).toFixed(1) + 'px;' + (z ? 'z-index:' + z + ';' : '') + '">' + towerSVG(a, S) + '</span>';
   const bigNum = (n, x, y) => {
     const w = n === 6 ? 'SIX' : n === 9 ? 'NINE' : String(n), diag = n === 6 || n === 9;
-    const fs = Math.round((n === 6 ? 60 : n === 9 ? 50 : n >= 10 ? 84 : 104) * (q.kind === 'pass' ? 1.3 : 1));
+    const fs = Math.round((n === 6 ? 60 : n === 9 ? 50 : n >= 10 ? 84 : 104) * (q.kind === 'pass' ? 1.3 : 1.35));
     return '<span class="bignum" style="left:' + mx(x) + 'px;top:' + y + 'px;font-size:' + fs + 'px;transform:translate(-50%,-50%)' + (diag ? ' rotate(' + (settings.base === 3 ? 45 : -45) + 'deg)' : '') + '">' + w + '</span>';
   };
   const tickLine = (x1, y1, x2, y2) => '<path d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + '"/>';
@@ -1238,7 +1313,7 @@ img{max-width:100%}
         const px = c.s === 'r' ? X1 + 4 : c.v, py = c.s === 't' ? Y0 - 4 : c.s === 'b' ? Y1 + 4 : c.v;
         h += nt(p.amount, px, py, NC);
         if (p.type === 'buy') {
-          const bx = c.s === 'r' ? px + 40 : px, by = c.s === 't' ? py - 40 : c.s === 'b' ? py + 40 : py;
+          const bx = px, by = py + 25;
           h += '<span class="buytag" style="left:' + mx(bx) + 'px;top:' + by + 'px">BUY</span>';
         }
       }
@@ -1247,7 +1322,7 @@ img{max-width:100%}
     return { h: h, w: NBW, hh: HH };
   }
   function passBoard() {
-    const E = 70, VB = 436, H = VB + 44, CX = 160 + E, CY = 174, Rm = 66, Lv = VB - CY, La = Math.PI / 2 * Rm, Lh = CX, L = Lv + La + Lh, W = NBW + E, mid = 144 + (VB - 144) / 2;
+    const E = 70, VB = 436, H = VB + 44, CX = 160 + E, CY = 174, Rm = 66, Lv = VB - CY, La = Math.PI / 2 * Rm, Lh = CX + 150, L = Lv + La + Lh, W = NBW + E, mid = 144 + (VB - 144) / 2;
     MW = W;
     const at = sv => {
       if (sv <= Lv) return { x: CX + 66, y: VB - sv, nx: 1, ny: 0 };
@@ -1256,14 +1331,14 @@ img{max-width:100%}
       sv -= La;
       return { x: CX - sv, y: 108, nx: 0, ny: -1 };
     };
-    let h = '<svg class="nlines" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><g' + (settings.base === 3 ? ' transform="translate(' + W + ' 0) scale(-1 1)"' : '') + '><path d="M0 72 H' + CX + ' A102 102 0 0 1 ' + (CX + 102) + ' 174 V' + H + '"/><path d="M0 144 H' + CX + ' A30 30 0 0 1 ' + (CX + 30) + ' 174 V' + H + '"/></g></svg>';
-    h += bigNum(q.n, 92 + E / 2, mid - 30);
-    if (!q.comeout) h += '<span class="onp" style="left:' + mx(92 + E / 2) + 'px;top:' + (mid + 100) + 'px">' + t('on_word') + '</span>';
+    let h = '<svg class="nlines" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><g' + (settings.base === 3 ? ' transform="translate(' + W + ' 0) scale(-1 1)"' : '') + '><path d="M-600 72 H' + CX + ' A102 102 0 0 1 ' + (CX + 102) + ' 174 V' + (H + 600) + '"/><path d="M-600 144 H' + CX + ' A30 30 0 0 1 ' + (CX + 30) + ' 174 V' + (H + 600) + '"/></g></svg>';
+    h += bigNum(q.n, 92 + E / 2 - 99, mid - 30);
+    if (!q.comeout) h += '<span class="onp" style="left:' + mx(92 + E / 2 - 99) + 'px;top:' + (mid + 100) + 'px">' + t('on_word') + '</span>';
     const side = settings.base === 3 ? 'right' : 'left';
     h += '<span class="lbl" style="' + side + ':8px;top:164px">STICK</span><span class="lbl" style="' + side + ':130px;top:' + (H - 14) + 'px">BASE</span>';
     h += '<span class="lbl online" style="left:' + mx(CX + 30) + 'px;top:' + Math.round(VB * 0.76) + 'px">' + t('k_pass').toUpperCase() + '</span>';
     q.players.forEach((p, i) => {
-      const a = at(-10 + p.pos * (L - 24) / 8);
+      const a = at(-8 + p.pos * (L - 8) / 8);
       h += '<div class="pl" data-pl="' + i + '">' + nt(p.flat, a.x, a.y, NC);
       if (!p.comeout) h += nt(p.odds, a.x + 70 * a.nx, a.y + 70 * a.ny, NC);
       h += '</div>';
@@ -1281,9 +1356,18 @@ img{max-width:100%}
     if (!box) return;
     const fit = box.parentNode, bar = b.querySelector('.nbar'), W = +box.getAttribute('data-w'), H = +box.getAttribute('data-h');
     const aw = b.clientWidth, ah = b.clientHeight - (bar ? bar.offsetHeight + 6 : 0);
-    const sc = Math.max(0.3, Math.min(aw / W, ah / H, 1.2));
-    fit.style.width = (W * sc) + 'px'; fit.style.height = (H * sc) + 'px';
-    box.style.transform = 'scale(' + sc + ')';
+    const crop = box.classList.contains('pass') ? 0 : 4;
+    const sc = Math.max(0.3, Math.min(aw / W, ah / (H - crop), 1.2));
+    fit.style.width = (W * sc) + 'px'; fit.style.height = ((H - crop) * sc) + 'px'; fit.style.overflow = 'visible';
+    box.style.transform = 'scale(' + sc + ')'; box.style.transformOrigin = 'top left'; box.style.marginTop = '0px'; fit.style.position = 'relative'; fit.style.top = '0px';
+    fit.style.left = box.classList.contains('pass') ? Math.max(0, (aw - W * sc) / 2) + 'px' : '0px';
+    if (box.classList.contains('pass')) {
+      /* keep the big number and the ON puck inside the felt when the board is wide */
+      const bl = b.getBoundingClientRect().left + 6;
+      let dx = 0;
+      box.querySelectorAll('.bignum,.onp').forEach(el => { dx = Math.max(dx, bl - el.getBoundingClientRect().left); });
+      if (dx > 0) box.querySelectorAll('.bignum,.onp').forEach(el => { el.style.marginLeft = (dx / sc) + 'px'; });
+    }
   }
   function markBoard() {
     if (!q || q.trainer !== 'numbers') return;
@@ -1325,39 +1409,55 @@ img{max-width:100%}
     return h + '</div>';
   }
 
-  /* props board modelled on the casino table */
+  /* props board: the casino table, drawn at a fixed size and scaled to fit */
+  let dieSeq = 0;
+  function dieP(n, s, red) {
+    const id = 'pq' + (++dieSeq);
+    const holes = PIPS[n].map(p => '<circle cx="' + (50 + (p[0] - 50) * 1.1).toFixed(1) + '" cy="' + (50 + (p[1] - 50) * 1.1).toFixed(1) + '" r="10"/>').join('');
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100" aria-hidden="true"><mask id="' + id + '"><rect width="100" height="100" fill="#fff"/><g fill="#000">' + holes + '</g></mask><rect x="2" y="2" width="96" height="96" rx="16" fill="' + (red ? '#C8352D' : '#F4F1E6') + '" mask="url(#' + id + ')"/></svg>';
+  }
+  const diceP = (a, c, s, red) => '<span class="dd3">' + dieP(a, s, red) + dieP(c, s, red) + '</span>';
+  const HOPS_L = [[2, 3], [1, 4], [2, 2], [1, 3]], HOPS_R = [[4, 5], [3, 6], [5, 5], [4, 6]];
+  const HOPS_M = [[[2, 6], [1, 5], [3, 4]], [[4, 4], [3, 3], [2, 5]], [[3, 5], [2, 4], [1, 6]]];
   function propsBoard() {
+    dieSeq = 0;
     const k = q.kind, b = q.bet || {}, A = b.amount, sp = {};
     const add = (key, a) => { sp[key] = (sp[key] || 0) + a; };
-    let world = 0;
+    const hk = (x, y) => 'x' + Math.min(x, y) + '-' + Math.max(x, y);
     const SETS = { threeWay: [2, 3, 12], hiLoYo: [2, 11, 12], hiLo: [2, 12], loLo: [2, 3], et: [11, 12], threeEleven: [3, 11] };
+    let world = 0;
     if (k === 'any7') add('any7', A);
     else if (k === 'anyCraps') add('craps', A);
-    else if (k === 'ce') { add('C', A / 2); add('E', A / 2); }
+    else if (k === 'ce') add('ce', A);
     else if (k === 'horn') add('horn', A);
     else if (k === 'hornHigh') add('h' + b.high, A);
     else if (k === 'world') { [2, 3, 11, 12].forEach(n => add('h' + n, A / 5)); add('any7', A / 5); world = A; }
-    else if (k === 'hop') add('x' + b.pair[0] + '-' + b.pair[1], A);
-    else if (k === 'hopStack') q.hops.forEach(h => add('x' + h[0] + '-' + h[1], q.each));
+    else if (k === 'hop') add(hk(b.pair[0], b.pair[1]), A);
+    else if (k === 'hopStack') q.hops.forEach(h => add(hk(h[0], h[1]), q.each));
     else if (SETS[k]) SETS[k].forEach(n => add('h' + n, A / SETS[k].length));
-    const any = Object.keys(sp).length > 0;
-    const cls = key => (sp[key] != null ? ' on' : any ? ' dim' : '');
-    const bd = key => (sp[key] != null && k !== 'world' ? badge(sp[key]) : '');
-    const hh = [11, 3, 2, 12].map(n => '<div class="sp' + cls('h' + n) + '" role="group" aria-label="' + (propLabel('hornHigh', { high: n })) + '"><b>' + n + '</b><span class="hd">' + dieMini(CASINO[n][0], 14) + dieMini(CASINO[n][1], 14) + '</span>' + bd('h' + n) + '</div>').join('');
-    const xb = (a, c) => '<div class="sp' + cls('x' + a + '-' + c) + '" role="group" aria-label="' + esc(propLabel('hop', { pair: [a, c] })) + '"><span class="hd">' + dieMini(a, 14) + dieMini(c, 14) + '</span><small>' + PAYS[a + '-' + c] + '</small>' + bd('x' + a + '-' + c) + '</div>';
-    const ci = (key, l, p) => '<div class="ci' + cls(key) + '" role="group" aria-label="' + l + '">' + l + '<small>' + p + '</small>' + bd(key) + '</div>';
-    return '<div class="pb">' +
-      '<div class="sp strip' + cls('any7') + '">Any Seven<i>4:1</i>' + bd('any7') + '</div>' +
-      '<div class="hh4">' + hh + '</div>' +
-      '<div class="hbk">' + xb(1, 1) + '<div class="sp hc' + cls('horn') + '">Horn<br>Bet' + bd('horn') + '</div>' + xb(1, 2) + xb(6, 6) + xb(5, 6) + '</div>' +
-      '<div class="sp strip' + cls('craps') + '">Any Craps<i>7:1</i>' + bd('craps') + '</div>' +
-      '<div class="pbot"><div class="sp wb' + (world ? ' on' : any ? ' dim' : '') + '"><span>World</span><small>2 · 3 · 11 · 12 · 7</small>' + (world ? '<span class="wp">' + m(world) + '</span>' : '') + '</div>' +
-      '<div class="ceg">' + ci('C', 'C', '3:1') + '<span>C&amp;E</span>' + ci('E', 'E', '7:1') + '</div></div></div>';
+    const any = Object.keys(sp).length > 0 || world > 0;
+    const st = key => (sp[key] != null ? ' on' : any ? ' dim' : '');
+    const bd = (key, pos) => (sp[key] != null && k !== 'world' ? '<span class="bd3 ' + pos + '">' + chip(sp[key]) + '</span>' : '');
+    let h = '<div class="hop3">';
+    const hopCell = (p, col, row) => {
+      const key = hk(p[0], p[1]);
+      return '<div class="c3' + (p[0] + p[1] === 7 ? ' red' : '') + st(key) + '" style="grid-column:' + col + ';grid-row:' + row + ' / span 2" role="group" aria-label="' + esc(propLabel('hop', { pair: p })) + '">' + diceP(p[0], p[1], 22) + bd(key, 'm') + '</div>';
+    };
+    HOPS_L.forEach((p, i) => { h += hopCell(p, 1, 1 + 2 * i); });
+    HOPS_R.forEach((p, i) => { h += hopCell(p, 5, 1 + 2 * i); });
+    HOPS_M.forEach((col, ci) => col.forEach((p, i) => { h += hopCell(p, 2 + ci, [1, 3, 5][i]); }));
+    h += '<div class="c3 red a7bar' + st('any7') + '" role="group" aria-label="' + esc(propLabel('any7', {})) + '"><span class="lb">ANY 7</span>' + bd('any7', 'a7') + '</div></div>';
+    h += '<div class="hh3">' + [11, 3, 2, 12].map(n => '<div class="c3' + st('h' + n) + '" role="group" aria-label="' + esc(propLabel('hornHigh', { high: n })) + '"><span class="hl3">HORN HIGH</span>' + diceP(CASINO[n][0], CASINO[n][1], 17) + bd('h' + n, 'm') + '</div>').join('') + '</div>';
+    const hcell = (n, pos) => { const key = hk(CASINO[n][0], CASINO[n][1]); return '<div class="c3 hn' + st(key) + '" role="group" aria-label="' + esc(propLabel('hop', { pair: CASINO[n] })) + '">' + diceP(CASINO[n][0], CASINO[n][1], 28, true) + bd(key, pos) + '</div>'; };
+    h += '<div class="horn3">' + hcell(2, 'hl') + hcell(12, 'hr') + hcell(3, 'hl') + hcell(11, 'hr') + '<div class="plq' + st('horn') + '">HORN<br>BET' + bd('horn', 'm') + '</div></div>';
+    h += '<div class="c3 crb' + st('craps') + '" role="group" aria-label="' + esc(propLabel('anyCraps', {})) + '"><span class="lb">ANY CRAPS</span>' + bd('craps', 'a7') + '</div>';
+    h += '<div class="two3"><div class="c3 lbb' + (world ? ' on' : any ? ' dim' : '') + '"><span class="lb">WORLD</span>' + (world ? '<span class="bd3 wl">' + chip(world) + '</span>' : '') + '</div>' +
+      '<div class="c3 lbb' + st('ce') + '"><span class="lb">C&amp;E</span>' + bd('ce', 'cr') + '</div></div>';
+    return '<div class="nfit"><div class="nbox pb3" style="width:358px" data-w="358" data-h="' + (PB3H + 4) + '">' + h + '</div></div>';
   }
+  const PB3H = 412;
   function boardHTML() {
     if (q.trainer === 'numbers') return numberBoard();
-    if (q.kind === 'hopStack') return q.hops.every(isHornPair) ? propsBoard() : hopBoard(q.hops, q.each);
-    if (q.kind === 'hop') return isHornPair(q.bet.pair) ? propsBoard() : hopBoard([q.bet.pair], q.bet.amount);
     return propsBoard();
   }
   const ratioText = r => r[0] + ':' + r[1];
@@ -1402,7 +1502,7 @@ img{max-width:100%}
     $('#dice').innerHTML = die(d1) + die(d2);
     $('#sum').textContent = t('rolled', { n: d1 + d2 });
     $('#stick').textContent = callout(d1, d2, q.comeout);
-    $('#board').classList.toggle('nb2', q.trainer === 'numbers');
+    $('#board').classList.toggle('nb2', true);
     $('#board').innerHTML = boardHTML();
     fitBoard();
   }
@@ -1417,7 +1517,7 @@ img{max-width:100%}
   function renderQuestion() {
     qn++;
     $('#sitno').textContent = t('situation', { n: qn });
-    document.querySelector('.felt').classList.toggle('nohead', q.trainer === 'numbers');
+    document.querySelector('.felt').classList.toggle('nohead', q.trainer === 'numbers'); document.querySelector('.felt').classList.toggle('phead', q.trainer === 'props');
     $('#cattag').textContent = kindName(q.kind);
     const lay = q.trainer === 'layout';
     $('#say').hidden = !lay; $('#stage').hidden = lay; $('#board').hidden = lay;
@@ -1621,7 +1721,7 @@ img{max-width:100%}
     startTimer();
     try { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); } catch (e) { /* ignore */ }
     kpIdx = 0; kpMsg = ''; markBoard(); fitBoard();
-    if (sheetId !== 'sheetMenu') { showKp(); setActive(0); }
+    if (sheetId !== 'sheetMenu' && !holdKp) { showKp(); setActive(0); }
   }
 
   $('#form').addEventListener('submit', e => {
@@ -1635,10 +1735,17 @@ img{max-width:100%}
   let kpOn = false, kpIdx = 0, kpMsg = '';
   const dispVal = v => (settings.lang === 'fr' ? v.replace('.', ',') : v);
   const curInput = () => (q ? document.getElementById('in-' + q.fields[kpIdx].id) : null);
-  function sizeDock() {
-    const h = $('#dock').offsetHeight;
-    document.body.style.paddingBottom = (h + 8) + 'px';
+  function fitInfo() {
+    const dock = $('#dock'), info = $('#info'); if (!dock || !info) return;
+    const was = dock.hidden; dock.hidden = false; info.style.height = '';
+    const d = Math.round(dock.getBoundingClientRect().top - info.getBoundingClientRect().top);
+    dock.hidden = was; if (d > 0) info.style.height = Math.max(120, 206 - d) + 'px';
   }
+  function sizeDock() {
+    document.body.style.paddingBottom = '';
+    fitInfo();
+  }
+  window.addEventListener('resize', fitInfo);
   function showKp() {
     kpOn = true; $('#dock').hidden = false;
     document.body.classList.add('kp-open');
@@ -1842,6 +1949,7 @@ img{max-width:100%}
     h += lookHTML();
     h += '<p class="note">' + t('set_note') + '</p>';
     $('#settingsBody').innerHTML = h;
+    renderInfoSetup();
   }
   function renderRules() {
     const tbl = (head, rows) => '<div class="scroll"><table><thead><tr>' + head.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
@@ -1873,6 +1981,7 @@ img{max-width:100%}
     $('#h1').textContent = t('title');
     $('#homeSetTitle').textContent = t('set_title'); $('#homeGear').setAttribute('aria-label', t('gear')); $('#homeGear').setAttribute('title', t('gear'));
     $('#pickLbl').textContent = t('pick');
+    $('#itSetup').textContent = t('tab_setup'); $('#itStats').textContent = t('tab_stats'); $('#itWeak').textContent = t('tab_weak'); $('#itRules').textContent = t('tab_rules');
     $('#installBtn').textContent = t('inst_btn');
     $('#homeTableLbl').textContent = t('set_table');
     renderHomeTable(); renderHomeLook();
@@ -1987,6 +2096,48 @@ img{max-width:100%}
     if (web && 'serviceWorker' in navigator) {
       window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
     }
+  })();
+
+  /* ---------- info dock tabs ---------- */
+  function renderInfoSetup() {
+    const tr = settings.trainer, box = $('#pnSetup'); if (!box) return;
+    const lvOpts = [1, 2, 3, 4].concat(tr === 'layout' ? [5] : []).map(v => [v, String(v)]);
+    let h = grpHTML(t('set_level'), segHTML('level', lvOpts));
+    if (tr === 'numbers') h += grpHTML(t('set_players'), segHTML('players', [[0, t('pl_random')]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => [v, String(v)]))));
+    if (tr === 'numbers') h += grpHTML(t('set_pairs'), '<div class="seg pairs" role="group">' + [2, 3, 4, 5, 6].map(v => '<button type="button" data-pair="' + v + '" aria-pressed="' + (settings.pairs.indexOf(v) >= 0) + '">' + v + '&amp;' + (14 - v) + '</button>').join('') + '</div>');
+    box.innerHTML = h;
+  }
+  let holdKp = false;
+  let infoTab = 'setup';
+  function showInfoTab(name) {
+    infoTab = name;
+    document.querySelectorAll('#itabs .itab').forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === name)));
+    [['setup', 'pnSetup'], ['stats', 'pnStats'], ['weak', 'pnWeak'], ['rules', 'pnRules']].forEach(a => { $('#' + a[1]).hidden = a[0] !== name; });
+    $('#ipane').scrollTop = 0;
+  }
+  (function () {
+    const mv = (from, to) => { while (from.firstChild) to.appendChild(from.firstChild); };
+    mv(document.querySelector('#statsPanel .body'), $('#pnStats'));
+    mv($('#sumWeak').parentElement.querySelector('.body'), $('#pnWeak'));
+    $('#pnRules').appendChild($('#rulesBody'));
+    ['#statsPanel'].forEach(sel => { document.querySelector(sel).hidden = true; });
+    $('#sumWeak').parentElement.hidden = true; $('#sumRules').parentElement.hidden = true;
+    $('#itabs').addEventListener('click', e => { const b = e.target.closest('.itab'); if (b) showInfoTab(b.getAttribute('data-tab')); });
+    $('#pnSetup').addEventListener('click', e => {
+      const pb = e.target.closest('button[data-pair]');
+      if (pb) {
+        const v = Number(pb.getAttribute('data-pair')), i = settings.pairs.indexOf(v);
+        if (i >= 0) settings.pairs.splice(i, 1); else settings.pairs.push(v);
+        saveSettings(); renderInfoSetup();
+        holdKp = true; try { newQuestion(); } finally { holdKp = false; }
+        return;
+      }
+      const b = e.target.closest('button[data-key]'); if (!b) return;
+      settings[b.getAttribute('data-key')] = Number(b.getAttribute('data-v'));
+      saveSettings(); renderSettings(); renderHomeTable();
+      holdKp = true; try { newQuestion(); } finally { holdKp = false; }
+    });
+    showInfoTab('setup');
   })();
 
   applyStatic();
