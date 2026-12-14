@@ -136,6 +136,7 @@ img{max-width:100%}
   .f label { font-size: 15px; font-weight: 500; }
   .money { min-width: 0; display: flex; align-items: center; background: var(--field); border: 2px solid var(--line); border-radius: 10px; padding-left: 12px; }
   .money:focus-within { border-color: var(--accent); }
+  .money input { pointer-events: none; -webkit-user-select: none; user-select: none; }
   .money span { font: 700 20px var(--display); color: var(--muted); }
   .money input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 600 22px/1 var(--body); font-variant-numeric: tabular-nums; padding: 8px 10px; height: 48px; outline: none; }
   .f.ok .money { border-color: var(--good); }
@@ -1067,7 +1068,7 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
       r_col_bet: 'Bet', r_col_pays: 'Pays', r_col_max: 'Max odds',
       r_place_note: 'Amounts go in multiples of 5, and of 6 on the 6 and 8. 2 and 12 take any amount.',
       r_buy_note: 'Commission is $1 per full $20, paid when the bet goes up. Sister numbers are combined then.',
-      set_theme: 'Theme', th_auto: 'Auto', th_light: 'Light', th_dark: 'Dark',
+      set_hl: 'Highlight active bets (Props)', hl_on: 'On', hl_off: 'Off', set_theme: 'Theme', th_auto: 'Auto', th_light: 'Light', th_dark: 'Dark',
       set_palette: 'Color', pal_green: 'Green', pal_blue: 'Blue', pal_burgundy: 'Burgundy', pal_black: 'Black',
       sum_stats: 'Stats', set_mode: 'Mode', mode_free: 'Free', mode_streak: 'Streak',
       kp_hide: 'Hide keypad', kp_back: 'Delete', hs_horn: 'Horn numbers', hs_hops: 'Hop bets', hs_legend: 'hard way 30:1 · easy 15:1', hs_foot: '{n} hops, {a} on each'
@@ -1159,7 +1160,7 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
       r_col_bet: 'Mise', r_col_pays: 'Paie', r_col_max: 'Odds max.',
       r_place_note: 'Les montants sont des multiples de 5, et de 6 sur le 6 et le 8. Les 2 et 12 acceptent n’importe quel montant.',
       r_buy_note: 'La commission est de 1 $ par tranche complète de 20 $, payée à la mise. Les numéros jumeaux sont alors combinés.',
-      set_theme: 'Thème', th_auto: 'Auto', th_light: 'Clair', th_dark: 'Sombre',
+      set_hl: 'Surligner les mises actives (Props)', hl_on: 'Oui', hl_off: 'Non', set_theme: 'Thème', th_auto: 'Auto', th_light: 'Clair', th_dark: 'Sombre',
       set_palette: 'Couleur', pal_green: 'Vert', pal_blue: 'Bleu', pal_burgundy: 'Bordeaux', pal_black: 'Noir',
       sum_stats: 'Statistiques', set_mode: 'Mode', mode_free: 'Libre', mode_streak: 'Série',
       kp_hide: 'Masquer le clavier', kp_back: 'Effacer', hs_horn: 'Numéros horn', hs_hops: 'Hops', hs_legend: 'hard way 30:1 · easy 15:1', hs_foot: '{n} hops, {a} sur chacun'
@@ -1173,7 +1174,7 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
 
   const THEMES = ['auto', 'light', 'dark'], PALETTES = ['green', 'blue', 'burgundy', 'black'];
   const SWATCH = {"green": "#1E6B46", "blue": "#1F5E94", "burgundy": "#7A2234", "black": "#2B2C31"};
-  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 1, timer: 0, layoutMode: 'steps', payMode: 'total', players: 0, bets: 1, betsMode: 'upto', base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
+  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 1, timer: 0, layoutMode: 'steps', payMode: 'total', players: 0, hl: 'on', bets: 1, betsMode: 'upto', base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
   Object.keys(KINDS).forEach(tr => KINDS[tr].forEach(k => { DEF.cats[k] = true; }));
   const savedS = lsGet('craps-trainer-v2-settings') || {};
   const settings = Object.assign({}, DEF, savedS, { cats: Object.assign({}, DEF.cats, savedS.cats || {}), cus: Object.assign({}, DEF.cus, savedS.cus || {}) });
@@ -1474,7 +1475,8 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
       }
     });
     const any = Object.keys(sp).length > 0 || world > 0 || lines.length > 0 || Object.keys(on).length > 0;
-    const st = key => (sp[key] != null || on[key] ? ' on' : any ? ' dim' : '');
+    const HL = settings.hl !== 'off';
+    const st = key => (HL && (sp[key] != null || on[key]) ? ' on' : '');
     const bd = (key, pos) => (sp[key] != null ? '<span class="bd3 ' + pos + '">' + chip(sp[key]) + '</span>' : '');
     let h = '<div class="hop3">';
     const hopCell = (p, col, row) => {
@@ -1490,7 +1492,7 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
     h += '<div class="horn3">' + hcell(2, 'hl') + hcell(12, 'hr') + hcell(3, 'hl') + hcell(11, 'hr') + '<div class="plq' + st('horn') + '">HORN<br>BET' + bd('horn', 'm') + '</div>' +
       lines.map(l => '<span class="bd3 ln" style="left:' + (l.x === '0' ? '0px' : l.x) + ';top:' + l.y + '">' + chip(l.A) + '</span>').join('') + '</div>';
     h += '<div class="c3 crb' + st('craps') + '" role="group" aria-label="' + esc(propLabel('anyCraps', {})) + '"><span class="lb">ANY CRAPS</span>' + bd('craps', 'a7') + '</div>';
-    h += '<div class="two3"><div class="c3 lbb' + (world ? ' on' : any ? ' dim' : '') + '"><span class="lb">WORLD</span>' + (world ? '<span class="bd3 wl">' + chip(world) + '</span>' : '') + '</div>' +
+    h += '<div class="two3"><div class="c3 lbb' + (HL && world ? ' on' : '') + '"><span class="lb">WORLD</span>' + (world ? '<span class="bd3 wl">' + chip(world) + '</span>' : '') + '</div>' +
       '<div class="c3 lbb' + st('ce') + '"><span class="lb">C&amp;E</span>' + bd('ce', 'cr') + '</div></div>';
     return '<div class="nfit"><div class="nbox pb3" style="width:358px" data-w="358" data-h="' + (PB3H + 4) + '">' + h + '</div></div>';
   }
@@ -1969,7 +1971,7 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
   function lookHTML() {
     const th = segHTML('theme', [['auto', t('th_auto')], ['light', t('th_light')], ['dark', t('th_dark')]]);
     const pal = '<div class="seg" role="group">' + PALETTES.map(k => '<button type="button" data-key="palette" data-v="' + k + '" aria-pressed="' + (settings.palette === k) + '"><i class="sw" style="background:' + SWATCH[k] + '"></i>' + t('pal_' + k) + '</button>').join('') + '</div>';
-    return grpHTML(t('set_lang'), segHTML('lang', [['en', 'English'], ['fr', 'Français']])) + grpHTML(t('set_theme'), th) + grpHTML(t('set_palette'), pal);
+    return grpHTML(t('set_lang'), segHTML('lang', [['en', 'English'], ['fr', 'Français']])) + grpHTML(t('set_theme'), th) + grpHTML(t('set_palette'), pal) + grpHTML(t('set_hl'), segHTML('hl', [['on', t('hl_on')], ['off', t('hl_off')]]));
   }
   function renderHomeLook() { $('#homeSetBody').innerHTML = lookHTML(); }
   function maxLabel() { return settings.tmax ? t('max_custom') + ' · ' + m(effMax()) : t('max_auto') + ' · ' + m(effMax()); }
@@ -2104,6 +2106,7 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
     const key = b.getAttribute('data-key'), v = b.getAttribute('data-v');
     settings[key] = v; applyTheme(); saveSettings();
     if (key === 'lang') { applyStatic(); return; }
+    if (key === 'hl' && q && q.trainer === 'props') { $('#board').innerHTML = boardHTML(); fitBoard(); }
     renderHomeLook(); renderSettings();
   }
   $('#homeSetBody').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.hasAttribute('data-key')) lookClick(b); });
