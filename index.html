@@ -444,7 +444,7 @@ img{max-width:100%}
 .pb3 .two3{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px}.pb3 .lbb{height:38px}.pb3 .lbb .lb{font-size:17px}
 .pb3 .a7bar{height:auto}
 .pb3 .bd3{position:absolute;z-index:5;line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
-.pb3 .bd3 .chip{width:32px;height:32px}
+.pb3 .bd3 .chip{width:29px;height:29px}
 .felt.phead #board{overflow:visible}.pb3 .bd3.ln{transform:translate(-50%,-50%);z-index:6}
 .pb3 .bd3.m{left:50%;top:50%;transform:translate(-50%,-50%)}
 .pb3 .bd3.hl{left:24px;top:50%;transform:translateY(-50%)}
@@ -1384,7 +1384,7 @@ html.in-trainer #trainer{gap:7px!important}html.in-trainer body{padding-block:2p
     if (!box) return;
     const fit = box.parentNode, bar = b.querySelector('.nbar'), W = +box.getAttribute('data-w'), H = +box.getAttribute('data-h');
     fit.style.height = '0px';
-    const aw = b.clientWidth, ah = b.clientHeight - (bar ? bar.offsetHeight + 6 : 0);
+    const aw = b.clientWidth - (box.classList.contains('pb3') ? 17 : 0), ah = b.clientHeight - (bar ? bar.offsetHeight + 6 : 0);
     const crop = box.classList.contains('pass') ? 0 : 4;
     const sc = Math.max(0.3, Math.min(aw / W, ah / (H - crop), 1.2));
     fit.style.width = (W * sc) + 'px'; fit.style.height = ((H - crop) * sc) + 'px'; fit.style.overflow = 'visible';
