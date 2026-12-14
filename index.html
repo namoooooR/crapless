@@ -1432,10 +1432,10 @@ html.in-trainer #trainer{gap:4px!important}html.in-trainer body{padding-block:2p
     else if (k === 'ce') add('ce', A);
     else if (k === 'horn') add('horn', A);
     else if (k === 'hornHigh') add('h' + b.high, A);
-    else if (k === 'world') { [2, 3, 11, 12].forEach(n => add('h' + n, A / 5)); add('any7', A / 5); world = A; }
+    else if (k === 'world') { [2, 3, 11, 12].forEach(n => add(hk(CASINO[n][0], CASINO[n][1]), A / 5)); add('any7', A / 5); world = A; }
     else if (k === 'hop') add(hk(b.pair[0], b.pair[1]), A);
     else if (k === 'hopStack') q.hops.forEach(h => add(hk(h[0], h[1]), q.each));
-    else if (SETS[k]) SETS[k].forEach(n => add('h' + n, A / SETS[k].length));
+    else if (SETS[k]) SETS[k].forEach(n => add(hk(CASINO[n][0], CASINO[n][1]), A / SETS[k].length));
     const any = Object.keys(sp).length > 0 || world > 0;
     const st = key => (sp[key] != null ? ' on' : any ? ' dim' : '');
     const bd = (key, pos) => (sp[key] != null && k !== 'world' ? '<span class="bd3 ' + pos + '">' + chip(sp[key]) + '</span>' : '');
