@@ -445,8 +445,8 @@ img{max-width:100%}
 .pb3 .bd3{position:absolute;z-index:5;line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
 .pb3 .bd3 .chip{width:26px;height:26px}
 .pb3 .bd3.m{left:50%;top:50%;transform:translate(-50%,-50%)}
-.pb3 .bd3.hl{left:10px;top:50%;transform:translateY(-50%)}
-.pb3 .bd3.hr{right:10px;top:50%;transform:translateY(-50%)}
+.pb3 .bd3.hl{left:24px;top:50%;transform:translateY(-50%)}
+.pb3 .bd3.hr{right:24px;top:50%;transform:translateY(-50%)}
 .pb3 .bd3.a7{left:40px;top:50%;transform:translateY(-50%)}
 .pb3 .crb .bd3 .chip{width:22px;height:22px}
 .pb3 .bd3.wl{left:12px;top:50%;transform:translateY(-50%)}
@@ -576,7 +576,7 @@ html.in-trainer #trainer{gap:4px!important}html.in-trainer body{padding-block:2p
       <div class="body">
         <ul class="weak" id="weak"></ul>
         <p class="note" id="weakempty"></p>
-        <div class="row"><button type="button" class="btn ghost small" id="reset"></button></div>
+        <div class="row"><button type="button" class="btn ghost small" id="reset"></button><button type="button" class="btn ghost small" id="upd"></button></div>
       </div>
     </details>
     <details class="panel">
@@ -1001,7 +1001,7 @@ html.in-trainer #trainer{gap:4px!important}html.in-trainer body{padding-block:2p
       mode_steps: 'Step by step', mode_total: 'Total only', pay_total: 'Total at once', pay_steps: 'Odds, then flat',
       set_note: 'Buy starts at $20. Commission is $1 per full $20, and sister numbers are combined when the bets go up. When a buy wins, the commission to keep it up is counted on that bet alone. One unit is $5 on any table.',
       weak: 'Weak spots', weak_empty: 'No answers yet. Play a few situations and your accuracy by bet type will appear here.',
-      reset: 'Reset stats', reset_sure: 'Really reset?', rules: 'Rules and payouts',
+      reset: 'Reset stats', upd: 'Update app', reset_sure: 'Really reset?', rules: 'Rules and payouts',
       k_units: 'Units call', k_named: 'Named total', k_handed: 'Cash on the table', k_custom: 'Custom bets',
       k_place: 'Place', k_buy: 'Buy', k_come: 'Come bet', k_pass: 'Pass line',
       p_any7: 'Any Seven (Any Red)', p_anyCraps: 'Any Craps', p_ce: 'C&E', p_hop: 'Hop', p_hopStack: 'Hop stack', p_horn: 'Horn', p_hornHigh: 'Horn High', p_world: 'World bet',
@@ -1093,7 +1093,7 @@ html.in-trainer #trainer{gap:4px!important}html.in-trainer body{padding-block:2p
       mode_steps: 'Étape par étape', mode_total: 'Total seulement', pay_total: 'Total d’un coup', pay_steps: 'Odds, puis flat',
       set_note: 'Le Buy commence à 20 $. La commission est de 1 $ par tranche complète de 20 $, et les numéros jumeaux sont combinés au moment de la mise. Quand un Buy gagne, la commission pour le garder est calculée sur cette mise seule. Une unit vaut 5 $ à toutes les tables.',
       weak: 'Points faibles', weak_empty: 'Aucune réponse pour l’instant. Jouez quelques situations et votre précision par type de mise apparaîtra ici.',
-      reset: 'Réinitialiser les statistiques', reset_sure: 'Vraiment réinitialiser?', rules: 'Règles et paiements',
+      reset: 'Réinitialiser les statistiques', upd: 'Mettre à jour', reset_sure: 'Vraiment réinitialiser?', rules: 'Règles et paiements',
       k_units: 'Demande en units', k_named: 'Total annoncé', k_handed: 'Argent sur la table', k_custom: 'Montants personnalisés',
       k_place: 'Place', k_buy: 'Buy', k_come: 'Come bet', k_pass: 'Pass line',
       p_any7: 'Any Seven (Any Red)', p_anyCraps: 'Any Craps', p_ce: 'C&E', p_hop: 'Hop', p_hopStack: 'Hop stack', p_horn: 'Horn', p_hornHigh: 'Horn High', p_world: 'World bet',
@@ -1892,6 +1892,13 @@ html.in-trainer #trainer{gap:4px!important}html.in-trainer body{padding-block:2p
       hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
     });
   });
+  $('#upd').addEventListener('click', async () => {
+    try {
+      if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
+      if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+    } catch (e) {}
+    location.reload();
+  });
   $('#reset').addEventListener('click', () => {
     const btn = $('#reset');
     if (!resetArmed) {
@@ -1999,7 +2006,7 @@ html.in-trainer #trainer{gap:4px!important}html.in-trainer body{padding-block:2p
     document.querySelectorAll('[data-close]').forEach(b => b.setAttribute('aria-label', t('close')));
     $('#sumSettings').textContent = t('set_title'); $('#sumStats').textContent = t('sum_stats'); $('#sumWeak').textContent = t('weak'); $('#sumRules').textContent = t('rules');
     $('#weakempty').textContent = t('weak_empty');
-    $('#reset').textContent = t('reset');
+    $('#reset').textContent = t('reset'); $('#upd').textContent = t('upd');
     renderStats(); renderWeak(); renderSettings(); renderRules();
   }
 
