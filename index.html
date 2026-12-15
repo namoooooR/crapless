@@ -388,6 +388,13 @@ img{max-width:100%}
   .kp button { touch-action: manipulation; }
   .sbody { overscroll-behavior: contain; }
   .sheet { touch-action: pan-y; will-change: transform; }
+  /* hint and question slide down from the top, no dimming */
+  .sheet.top { top: 0; bottom: auto; border-radius: 0 0 20px 20px !important; padding: calc(env(safe-area-inset-top, 0px) + 8px) max(16px, env(safe-area-inset-left, 0px)) 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+  .sheet.top .sgrab { order: 9; margin: 10px auto 0; }
+  .sheet.top:not([hidden]) { animation: sheetDown 0.28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes sheetDown { from { transform: translateY(-100%); } }
+  .scrim.clear { background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .sheet.top:not([hidden]) { animation: none; } }
   .sheet:not([hidden]) { animation: sheetUp 0.28s cubic-bezier(.2,.8,.2,1); }
   .scrim:not([hidden]) { animation: scrimIn 0.25s ease; }
   @keyframes sheetUp { from { transform: translateY(100%); } }
@@ -404,10 +411,10 @@ img{max-width:100%}
   /* peek and details share the same chrome, so only the list slides */
   #sheetFb .fb{gap:0;align-items:center;text-align:center;padding:16px}
   #sheetFb .fb h2{font-size:26px}
-  #sheetFb .fb > .fbd{align-self:stretch;text-align:left}
+  #sheetFb .fb > .fbd{align-self:stretch;text-align:left;contain:layout style}
   #sheetFb .fb > .fbd > :first-child{margin-top:12px}
   #sheetFb.peek .fb > .fbd{height:0;overflow:hidden;visibility:hidden}
-  #sheetFb .swhint{display:block;text-align:center;font-size:13px;color:var(--muted);margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .26s cubic-bezier(.2,.8,.2,1),opacity .26s,margin .26s}
+  #sheetFb .swhint{display:block;text-align:center;font-size:13px;color:var(--muted);margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .32s cubic-bezier(.4,0,.2,1),opacity .32s,margin .32s}
   #sheetFb.peek .swhint,#sheetFb.closing .swhint{max-height:30px;opacity:1;margin:10px 0 2px}
   .sheet .hintbox { background: transparent; border: 0; padding: 0; }
 
@@ -794,7 +801,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   <div class="sbody" id="homeSetBody"></div>
 </div>
 
-<div class="sheet" id="sheetInfo" role="dialog" aria-modal="true" hidden>
+<div class="sheet top" id="sheetInfo" role="dialog" aria-modal="true" hidden>
   <div class="sgrab"></div>
   <div class="shead"><b id="infoTitle"></b><button type="button" class="rbtn" data-close aria-label="Close">✕</button></div>
   <div class="sbody"><div class="hintbox" id="infoBody"></div></div>
@@ -1270,7 +1277,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       r_col_bet: 'Bet', r_col_pays: 'Pays', r_col_max: 'Max odds',
       r_place_note: 'Amounts go in multiples of 5, and of 6 on the 6 and 8. 2 and 12 take any amount.',
       r_buy_note: 'Commission is $1 per full $20, paid when the bet goes up. Sister numbers are combined then.',
-      set_anim: 'Dice animation', set_vibe: 'Vibration', cur_step: 'Current step',
+      set_anim: 'Dice animation', set_vibe: 'Vibration', set_shake: 'Shake to roll', cur_step: 'Current step',
       set_hl: 'Highlight active bets (Props)', hl_on: 'On', hl_off: 'Off', set_theme: 'Theme', th_auto: 'Auto', th_light: 'Light', th_dark: 'Dark',
       set_palette: 'Color', pal_green: 'Green', pal_blue: 'Blue', pal_burgundy: 'Burgundy', pal_black: 'Black',
       sum_stats: 'Stats', set_mode: 'Mode', mode_free: 'Free', mode_streak: 'Streak',
@@ -1363,7 +1370,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       r_col_bet: 'Mise', r_col_pays: 'Paie', r_col_max: 'Odds max.',
       r_place_note: 'Les montants sont des multiples de 5, et de 6 sur le 6 et le 8. Les 2 et 12 acceptent n’importe quel montant.',
       r_buy_note: 'La commission est de 1 $ par tranche complète de 20 $, payée à la mise. Les numéros jumeaux sont alors combinés.',
-      set_anim: 'Animation des dés', set_vibe: 'Vibration', cur_step: 'Étape en cours',
+      set_anim: 'Animation des dés', set_vibe: 'Vibration', set_shake: 'Secouer pour lancer', cur_step: 'Étape en cours',
       set_hl: 'Surligner les mises actives (Props)', hl_on: 'Oui', hl_off: 'Non', set_theme: 'Thème', th_auto: 'Auto', th_light: 'Clair', th_dark: 'Sombre',
       set_palette: 'Couleur', pal_green: 'Vert', pal_blue: 'Bleu', pal_burgundy: 'Bordeaux', pal_black: 'Noir',
       sum_stats: 'Statistiques', set_mode: 'Mode', mode_free: 'Libre', mode_streak: 'Série',
@@ -1378,7 +1385,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 
   const THEMES = ['auto', 'light', 'dark'], PALETTES = ['green', 'blue', 'burgundy', 'black'];
   const SWATCH = {"green": "#1E6B46", "blue": "#1F5E94", "burgundy": "#7A2234", "black": "#2B2C31"};
-  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 1, timer: 0, layoutMode: 'steps', payMode: 'total', players: 0, hl: 'off', anim: 'on', vibe: 'on', bets: 1, betsMode: 'upto', base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
+  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 1, timer: 0, layoutMode: 'steps', payMode: 'total', players: 0, hl: 'off', anim: 'on', vibe: 'on', shake: 'off', bets: 1, betsMode: 'upto', base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
   Object.keys(KINDS).forEach(tr => KINDS[tr].forEach(k => { DEF.cats[k] = true; }));
   const savedS = lsGet('craps-trainer-v2-settings') || {};
   const settings = Object.assign({}, DEF, savedS, { cats: Object.assign({}, DEF.cats, savedS.cats || {}), cus: Object.assign({}, DEF.cus, savedS.cus || {}) });
@@ -1944,13 +1951,13 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
     if (settings.vibe === 'off') return;
     try { if (navigator.vibrate) { navigator.vibrate(kind === 'bad' ? [45, 55, 45] : 8); return; } } catch (e) { /* ignore */ }
     try {
-      if (!hapSw) {
+      const tick = () => {
         const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true');
         l.style.cssText = 'position:fixed;left:0;top:0;width:24px;height:16px;opacity:.01;pointer-events:none;overflow:hidden';
         const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; l.appendChild(i);
-        document.body.appendChild(l); hapSw = l;
-      }
-      hapSw.click(); if (kind === 'bad') setTimeout(() => { try { hapSw.click(); } catch (e) { /* ignore */ } }, 90);
+        document.body.appendChild(l); l.click(); setTimeout(() => l.remove(), 60);
+      };
+      tick(); if (kind === 'bad') setTimeout(() => { try { tick(); } catch (e) { /* ignore */ } }, 90);
     } catch (e) { /* ignore */ }
   }
   function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
@@ -2121,7 +2128,26 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   bkBtn.addEventListener('pointerdown', () => { bkLong = false; clearTimeout(bkTimer); bkTimer = setTimeout(() => { bkLong = true; pressKey('clr'); buzz('key'); }, 500); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => bkBtn.addEventListener(n, () => clearTimeout(bkTimer)));
   bkBtn.addEventListener('contextmenu', e => e.preventDefault());
-  $('#kp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b === bkBtn && bkLong) { bkLong = false; return; } pressKey(b.getAttribute('data-k')); });
+  /* keys fire on finger-up (per pointer), so fast taps with overlapping fingers are not dropped; the follow-up click is ignored */
+  (function keys() {
+    const kp = $('#kp'), st = {}; let skipClick = 0;
+    kp.addEventListener('pointerdown', e => { st[e.pointerId] = [e.clientX, e.clientY]; });
+    kp.addEventListener('pointercancel', e => { delete st[e.pointerId]; });
+    kp.addEventListener('pointerup', e => {
+      const s = st[e.pointerId]; delete st[e.pointerId];
+      const b = e.target.closest('button'); if (!s || !b || e.pointerType === 'mouse') return;
+      if (Math.abs(e.clientX - s[0]) > 10 || Math.abs(e.clientY - s[1]) > 10) return;
+      skipClick = Date.now();
+      if (b === bkBtn && bkLong) { bkLong = false; return; }
+      pressKey(b.getAttribute('data-k'));
+    });
+    kp.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (Date.now() - skipClick < 700) { skipClick = 0; return; }
+      if (b === bkBtn && bkLong) { bkLong = false; return; }
+      pressKey(b.getAttribute('data-k'));
+    });
+  })();
   $('#fields').addEventListener('click', e => {
     if (e.target.closest('.nx, .nxl')) { if (q && kpOn) pressKey('en'); return; }
     const row = e.target.closest('.f'); if (!row || !q) return;
@@ -2183,6 +2209,15 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
     d.classList.add('tumble'); setTimeout(skipNow, 170); setTimeout(() => d.classList.remove('tumble'), 520);
   }
   $('#dice').addEventListener('click', rollSkip);
+  /* shake the phone to roll (off by default) */
+  let shakeAt = 0;
+  window.addEventListener('devicemotion', e => {
+    if (settings.shake !== 'on' || view === 'home' || sheetId) return;
+    const a = e.acceleration || {}, g = e.accelerationIncludingGravity || {};
+    const m = a.x != null ? Math.hypot(a.x, a.y || 0, a.z || 0) : Math.abs(Math.hypot(g.x || 0, g.y || 0, g.z || 0) - 9.8);
+    const now = Date.now();
+    if (m > 18 && now - shakeAt > 1000) { shakeAt = now; rollSkip(); }
+  });
   $('#dice').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rollSkip(); } });
   $('#qbtn').addEventListener('click', () => { if (q) openInfo(t('qtitle'), '<p class="q">' + esc(q.qtext) + '</p>'); });
   $('#goNext').addEventListener('click', () => newQuestion());
@@ -2204,7 +2239,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   function openSheet(id) {
     closeSheet(true);
     sheetId = id; hideKp();
-    $('#scrim').hidden = false; $('#' + id).hidden = false; if (id === 'sheetFb') { $('#sheetFb').classList.add('peek'); $('#swhint').textContent = settings.lang === 'fr' ? '↑ Glissez vers le haut pour les détails' : '↑ Swipe up for details'; }
+    $('#scrim').classList.toggle('clear', id === 'sheetInfo'); $('#scrim').hidden = false; $('#' + id).hidden = false; if (id === 'sheetFb') { $('#sheetFb').classList.add('peek'); $('#swhint').textContent = settings.lang === 'fr' ? '↑ Glissez vers le haut pour les détails' : '↑ Swipe up for details'; }
   }
   function closeSheet(silent) {
     if (!sheetId) return;
@@ -2219,7 +2254,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   /* sheets: drag from the handle, the header or the body (when scrolled to the top); smooth open, close and peek <-> details */
   const SPRING = 'transform 0.22s cubic-bezier(.2,.8,.2,1)';
   const calmMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const EASE = 'cubic-bezier(.2,.8,.2,1)', DUR = 260;
+  const EASE = 'cubic-bezier(.4,0,.2,1)', DUR = 320;
   /* the details slide open and shut like an accordion while the sheet follows the finger */
   function expandFb(sh) {
     if (!sh.classList.contains('peek')) return;
@@ -2244,29 +2279,31 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   function dismissSheet(sh) {
     if (sh.id === 'sheetFb') { collapseFb(sh); return; }
     if (calmMotion()) { closeSheet(); return; }
-    sh.style.transition = 'transform 0.2s ease-in'; sh.style.transform = 'translateY(100%)'; setTimeout(() => { if (sheetId === sh.id) closeSheet(); }, 200);
+    sh.style.transition = 'transform 0.2s ease-in'; sh.style.transform = sh.classList.contains('top') ? 'translateY(-100%)' : 'translateY(100%)'; setTimeout(() => { if (sheetId === sh.id) closeSheet(); }, 200);
   }
   document.querySelectorAll('.sheet').forEach(sh => {
-    const fb = sh.id === 'sheetFb', body = sh.querySelector('.sbody');
+    const fb = sh.id === 'sheetFb', up = sh.classList.contains('top'), body = sh.querySelector('.sbody');
     let y0 = null, dy = 0, drag = false, fromBody = false, lastY = 0, lastT = 0, vel = 0;
     const start = (y, target) => { y0 = y; dy = 0; drag = false; lastY = y; lastT = Date.now(); vel = 0; fromBody = !!(body && body.contains(target)) && !target.closest('.sgrab, .shead'); };
     const move = (y, ev) => {
       if (y0 === null) return; dy = y - y0;
       const now = Date.now(); if (now > lastT) vel = (y - lastY) / (now - lastT); lastY = y; lastT = now;
       const peek = fb && sh.classList.contains('peek');
+      const ed = up ? -dy : dy;
       if (!drag) {
         if (Math.abs(dy) < 8) return;
         if (peek) { if (dy < 0) { y0 = null; expandFb(sh); if (ev && ev.cancelable) ev.preventDefault(); } return; }
-        if (dy < 0 || (fromBody && body.scrollTop > 0)) { y0 = null; return; }
+        if (ed < 0 || (fromBody && (up ? body.scrollTop + body.clientHeight < body.scrollHeight - 1 : body.scrollTop > 0))) { y0 = null; return; }
         drag = true; sh.style.transition = 'none';
       }
       if (ev && ev.cancelable) ev.preventDefault();
-      sh.style.transform = 'translateY(' + Math.max(0, dy) + 'px)';
+      sh.style.transform = 'translateY(' + (up ? -Math.max(0, ed) : Math.max(0, ed)) + 'px)';
     };
     const end = () => {
       if (y0 === null) return; const was = drag; y0 = null; drag = false;
       if (!was) return;
-      if (dy > 90 || vel > 0.6) dismissSheet(sh); else springBack(sh);
+      const ed = up ? -dy : dy, ev = up ? -vel : vel;
+      if (ed > 90 || ev > 0.6) dismissSheet(sh); else springBack(sh);
     };
     sh.addEventListener('touchstart', e => { if (e.touches.length === 1) start(e.touches[0].clientY, e.target); }, { passive: true });
     sh.addEventListener('touchmove', e => move(e.touches[0].clientY, e), { passive: false });
@@ -2334,7 +2371,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   function lookHTML() {
     const th = segHTML('theme', [['auto', t('th_auto')], ['light', t('th_light')], ['dark', t('th_dark')]]);
     const pal = '<div class="seg" role="group">' + PALETTES.map(k => '<button type="button" data-key="palette" data-v="' + k + '" aria-pressed="' + (settings.palette === k) + '"><i class="sw" style="background:' + SWATCH[k] + '"></i>' + t('pal_' + k) + '</button>').join('') + '</div>';
-    return grpHTML(t('set_lang'), segHTML('lang', [['en', 'English'], ['fr', 'Français']])) + grpHTML(t('set_theme'), th) + grpHTML(t('set_palette'), pal) + grpHTML(t('set_hl'), segHTML('hl', [['on', t('hl_on')], ['off', t('hl_off')]])) + grpHTML(t('set_anim'), segHTML('anim', [['on', t('hl_on')], ['off', t('hl_off')]])) + grpHTML(t('set_vibe'), segHTML('vibe', [['on', t('hl_on')], ['off', t('hl_off')]]));
+    return grpHTML(t('set_lang'), segHTML('lang', [['en', 'English'], ['fr', 'Français']])) + grpHTML(t('set_theme'), th) + grpHTML(t('set_palette'), pal) + grpHTML(t('set_hl'), segHTML('hl', [['on', t('hl_on')], ['off', t('hl_off')]])) + grpHTML(t('set_anim'), segHTML('anim', [['on', t('hl_on')], ['off', t('hl_off')]])) + grpHTML(t('set_vibe'), segHTML('vibe', [['on', t('hl_on')], ['off', t('hl_off')]])) + grpHTML(t('set_shake'), segHTML('shake', [['on', t('hl_on')], ['off', t('hl_off')]]));
   }
   function renderHomeLook() { $('#homeSetBody').innerHTML = lookHTML(); }
   function maxLabel() { return settings.tmax ? t('max_custom') + ' · ' + m(effMax()) : t('max_auto') + ' · ' + m(effMax()); }
@@ -2468,6 +2505,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   function lookClick(b) {
     const key = b.getAttribute('data-key'), v = b.getAttribute('data-v');
     settings[key] = v; applyTheme(); saveSettings();
+    if (key === 'shake' && v === 'on') { try { if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') DeviceMotionEvent.requestPermission().catch(() => {}); } catch (e) { /* ignore */ } }
     if (key === 'lang') { applyStatic(); return; }
     if (key === 'hl' && q && q.trainer === 'props') { $('#board').innerHTML = boardHTML(); fitBoard(); }
     renderHomeLook(); renderSettings();
