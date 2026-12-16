@@ -859,6 +859,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   </div>
 </div>
 
+<script type="application/json" id="appLog">{"ver": 35, "en": ["Number payouts: every payout is checked on its own, a wrong answer no longer lets you move on", "Pass line answer: new Default mode (enter the full total, or the odds payout first and then the 1:1 pass bet). Come is always one total", "Wrong answers now vibrate in place", "Layout is marked as work in progress", "Update check with a What's new list"], "fr": ["Paiements sur les numéros : chaque paiement est vérifié séparément, une mauvaise réponse ne laisse plus passer à la suite", "Réponse Pass line : nouveau mode Par défaut (le total complet, ou d’abord le paiement des odds puis le pass bet à 1 contre 1). Come reste un seul total", "Une mauvaise réponse fait maintenant vibrer le champ sur place", "Layout est marqué comme en cours de travail", "Vérification des mises à jour avec la liste des nouveautés"]}</script>
 <script>
 (function () {
   'use strict';
@@ -1082,7 +1083,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       if (p.comeout) add('payout', p.flat);
       else if (p.type === 'place') add('payout', p.win);
       else if (p.type === 'buy') { add('payout', p.win); add('cont', p.cont); }
-      else if (payMode === 'steps') { add('odds', p.oddsWin); add('flat', p.flat); add('total', p.total); }
+      else if (p.type === 'pass' && payMode === 'steps') { add('odds', p.oddsWin); add('flat', p.flat); }
+      else if (p.type === 'pass' && payMode === 'default') { add('total', p.total); fields[fields.length - 1].alt = p.oddsWin; add('flat', p.flat); fields[fields.length - 1].skip = true; }
       else add('total', p.total);
     });
     return { trainer: 'numbers', kind: kind, statKey: kind, n: n, np: np, comeout: comeout, ratio: ODDS_R[n], players: players, d: anyDice(n), fields: fields };
@@ -1230,7 +1232,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       inst_and: 'Android (Chrome)', inst_and_s: '<li>Open the link in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Start it from the new icon.</li>',
       inst_pc: 'Computer (Chrome / Edge)', inst_pc_s: '<li>Open the link in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the <b>install icon</b> at the right end of the address bar, or menu, then <b>Install Crapless trainer</b>.</li><li>A shortcut appears on the desktop and the app opens in its own window. On Mac Safari: <b>File</b>, then <b>Add to Dock</b>.</li>',
       inst_note: 'Your stats and settings are saved on this device only. Use the same icon every time. Clearing site data erases them.',
-      tab_layout: 'Layout', tab_numbers: 'Number payouts', tab_props: 'Props',
+      tab_layout: 'Layout setup', tab_numbers: 'Number payouts', tab_props: 'Props',
       home_layout_d: 'Count bets, commission and change for a layout order',
       home_numbers_d: 'Place, Buy, Come and Pass line payouts',
       home_props_d: 'Horn, Hop, C&E and other center bets',
@@ -1254,7 +1256,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       qtitle: 'Question', menu: 'Menu', close: 'Close', cap_numbers: 'Crapless numbers',
       q_hopStack: 'The shooter rolls {n}. The player keeps all the same hops up. How much do you pay?',
       set_title: 'Settings', set_table: 'Table minimum', set_level: 'Difficulty', set_timer: 'Timer',
-      set_layout_mode: 'Layout answer', set_pay_mode: 'Pass and come answer', set_kinds: 'Question types',
+      set_layout_mode: 'Layout answer', set_pay_mode: 'Pass line answer', set_kinds: 'Question types',
       set_max: 'Table maximum', max_auto: 'Auto', max_custom: 'Custom', max_hint: 'Biggest bet on one number. 6 and 8 go up to {m}. Never below the table minimum.', lv5: 'Custom', set_lang: 'Language',
       lvd1: 'All numbers get the same units (6 and 8 are $6 units). The player gives the exact amount or needs change.',
       lvd2: 'Sister numbers match (4/10, 5/9, 6/8, 3/11, 2/12). Different pairs can differ.',
@@ -1265,10 +1267,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       cu_pay: 'Player gives', cu_pay_exact: 'Exact', cu_pay_change: 'With change', cu_pay_both: 'Both',
       cu_uneven: 'Uneven pairs', cu_note: 'Custom applies to the layout trainer.',
       off: 'Off', lv1: 'Easy', lv2: 'Medium', lv3: 'Hard', lv4: 'Extreme',
-      mode_steps: 'Step by step', mode_total: 'Total only', pay_total: 'Total at once', pay_steps: 'Odds, then flat',
+      mode_steps: 'Step by step', mode_total: 'Total only', pay_total: 'Total at once', pay_default: 'Default', pay_steps: 'Odds, then flat',
       set_note: 'Buy starts at $20. Commission is $1 per full $20, and sister numbers are combined when the bets go up. When a buy wins, the commission to keep it up is counted on that bet alone. One unit is $5 on any table.',
       weak: 'Weak spots', weak_empty: 'No answers yet. Play a few situations and your accuracy by bet type will appear here.',
-      reset: 'Reset stats', upd: 'Update app', reset_sure: 'Really reset?', rules: 'Rules and payouts',
+      reset: 'Reset stats', upd: 'Update app', upd_new: 'New version available', upd_latest: 'You have the latest version', upd_fail: 'Couldn’t check for updates', upd_now: 'Update', upd_later: 'Later', upd_whats: 'What’s new', upd_ok: 'OK', upd_checking: 'Checking…', soon: 'Coming soon · not ready yet', reset_sure: 'Really reset?', rules: 'Rules and payouts',
       k_units: 'Units call', k_named: 'Named total', k_handed: 'Cash on the table', k_custom: 'Custom bets',
       k_place: 'Place', k_buy: 'Buy', k_come: 'Come bet', k_pass: 'Pass line',
       p_any7: 'Any Seven (Any Red)', p_anyCraps: 'Any Craps', p_ce: 'C&E', p_hop: 'Hop', p_hopStack: 'Hop stack', p_horn: 'Horn', p_hornHigh: 'Horn High', p_world: 'World bet',
@@ -1323,7 +1325,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       inst_and: 'Android (Chrome)', inst_and_s: '<li>Ouvrez le lien dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b>, puis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</li><li>Lancez l’application depuis la nouvelle icône.</li>',
       inst_pc: 'Ordinateur (Chrome / Edge)', inst_pc_s: '<li>Ouvrez le lien dans <b>Chrome</b> ou <b>Edge</b>.</li><li>Cliquez sur l’<b>icône d’installation</b> à droite de la barre d’adresse, ou menu, puis <b>Installer Crapless trainer</b>.</li><li>Un raccourci apparaît sur le bureau et l’application s’ouvre dans sa propre fenêtre. Safari sur Mac : <b>Fichier</b>, puis <b>Ajouter au Dock</b>.</li>',
       inst_note: 'Vos statistiques et réglages sont enregistrés sur cet appareil seulement. Utilisez toujours la même icône. Effacer les données du site les supprime.',
-      tab_layout: 'Layout', tab_numbers: 'Paiements sur les numéros', tab_props: 'Props',
+      tab_layout: 'Layout setup', tab_numbers: 'Paiements sur les numéros', tab_props: 'Props',
       home_layout_d: 'Calculez les mises, la commission et la monnaie d’une commande sur le layout',
       home_numbers_d: 'Paiements Place, Buy, Come et Pass line',
       home_props_d: 'Horn, Hop, C&E et autres mises du centre',
@@ -1347,7 +1349,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       qtitle: 'Question', menu: 'Menu', close: 'Fermer', cap_numbers: 'Numéros crapless',
       q_hopStack: 'Le tireur obtient {n}. Le joueur garde tous les mêmes hops. Combien payez-vous?',
       set_title: 'Paramètres', set_table: 'Mise minimale de la table', set_level: 'Difficulté', set_timer: 'Minuterie',
-      set_layout_mode: 'Réponse du layout', set_pay_mode: 'Réponse Pass et Come', set_kinds: 'Types de questions',
+      set_layout_mode: 'Réponse du layout', set_pay_mode: 'Réponse Pass line', set_kinds: 'Types de questions',
       set_max: 'Mise maximale de la table', max_auto: 'Auto', max_custom: 'Perso', max_hint: 'Plus grosse mise sur un numéro. Le 6 et le 8 vont jusqu’à {m}. Jamais sous le minimum de la table.', lv5: 'Perso', set_lang: 'Langue',
       lvd1: 'Tous les numéros ont les mêmes units (le 6 et le 8 valent 6 $ l’unit). Le joueur remet le montant exact ou il faut rendre la monnaie.',
       lvd2: 'Les numéros jumeaux sont identiques (4/10, 5/9, 6/8, 3/11, 2/12). Les paires peuvent différer.',
@@ -1358,10 +1360,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       cu_pay: 'Le joueur remet', cu_pay_exact: 'Exact', cu_pay_change: 'Avec monnaie', cu_pay_both: 'Les deux',
       cu_uneven: 'Paires inégales', cu_note: 'Le mode perso s’applique au layout.',
       off: 'Désactivée', lv1: 'Facile', lv2: 'Moyen', lv3: 'Difficile', lv4: 'Extrême',
-      mode_steps: 'Étape par étape', mode_total: 'Total seulement', pay_total: 'Total d’un coup', pay_steps: 'Odds, puis flat',
+      mode_steps: 'Étape par étape', mode_total: 'Total seulement', pay_total: 'Total d’un coup', pay_default: 'Par défaut', pay_steps: 'Odds, puis flat',
       set_note: 'Le Buy commence à 20 $. La commission est de 1 $ par tranche complète de 20 $, et les numéros jumeaux sont combinés au moment de la mise. Quand un Buy gagne, la commission pour le garder est calculée sur cette mise seule. Une unit vaut 5 $ à toutes les tables.',
       weak: 'Points faibles', weak_empty: 'Aucune réponse pour l’instant. Jouez quelques situations et votre précision par type de mise apparaîtra ici.',
-      reset: 'Réinitialiser les statistiques', upd: 'Mettre à jour', reset_sure: 'Vraiment réinitialiser?', rules: 'Règles et paiements',
+      reset: 'Réinitialiser les statistiques', upd: 'Mettre à jour', upd_new: 'Nouvelle version disponible', upd_latest: 'Vous avez la dernière version', upd_fail: 'Impossible de vérifier les mises à jour', upd_now: 'Mettre à jour', upd_later: 'Plus tard', upd_whats: 'Nouveautés', upd_ok: 'OK', upd_checking: 'Vérification…', soon: 'Bientôt · pas encore prêt', reset_sure: 'Vraiment réinitialiser?', rules: 'Règles et paiements',
       k_units: 'Demande en units', k_named: 'Total annoncé', k_handed: 'Argent sur la table', k_custom: 'Montants personnalisés',
       k_place: 'Place', k_buy: 'Buy', k_come: 'Come bet', k_pass: 'Pass line',
       p_any7: 'Any Seven (Any Red)', p_anyCraps: 'Any Craps', p_ce: 'C&E', p_hop: 'Hop', p_hopStack: 'Hop stack', p_horn: 'Horn', p_hornHigh: 'Horn High', p_world: 'World bet',
@@ -1415,7 +1417,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 
   const THEMES = ['auto', 'light', 'dark'], PALETTES = ['green', 'blue', 'burgundy', 'black'];
   const SWATCH = {"green": "#1E6B46", "blue": "#1F5E94", "burgundy": "#7A2234", "black": "#2B2C31"};
-  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 1, timer: 0, layoutMode: 'steps', payMode: 'total', players: 0, hl: 'off', anim: 'on', shake: 'off', bets: 1, betsMode: 'upto', base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
+  const DEF = { lang: 'en', trainer: 'layout', table: 25, tmax: 0, cus: { eq: 'pairs', vary: 'varied', pay: 'both', uneven: false }, level: 1, timer: 0, layoutMode: 'steps', payMode: 'default', players: 0, hl: 'off', anim: 'on', shake: 'off', bets: 1, betsMode: 'upto', base: 2, theme: 'auto', palette: 'green', mode: 'free', cats: {} };
   Object.keys(KINDS).forEach(tr => KINDS[tr].forEach(k => { DEF.cats[k] = true; }));
   const savedS = lsGet('craps-trainer-v2-settings') || {};
   const settings = Object.assign({}, DEF, savedS, { cats: Object.assign({}, DEF.cats, savedS.cats || {}), cus: Object.assign({}, DEF.cus, savedS.cus || {}) });
@@ -1692,7 +1694,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   function dieP(n, s, red) {
     const id = 'pq' + (++dieSeq);
     const holes = PIPS[n].map(p => '<circle cx="' + (50 + (p[0] - 50) * 1.1).toFixed(1) + '" cy="' + (50 + (p[1] - 50) * 1.1).toFixed(1) + '" r="10"/>').join('');
-    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100" aria-hidden="true"><mask id="' + id + '"><rect width="100" height="100" fill="#fff"/><g fill="#000">' + holes + '</g></mask><rect x="2" y="2" width="96" height="96" rx="11" fill="' + (red ? '#C8352D' : '#F4F1E6') + '" mask="url(#' + id + ')"/></svg>';
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100" aria-hidden="true"><mask id="' + id + '"><rect width="100" height="100" fill="#fff"/><g fill="#000">' + holes + '</g></mask><rect x="2" y="2" width="96" height="96" rx="14" fill="' + (red ? '#C8352D' : '#F4F1E6') + '" mask="url(#' + id + ')"/></svg>';
   }
   const diceP = (a, c, s, red) => '<span class="dd3">' + dieP(a, s, red) + dieP(c, s, red) + '</span>';
   const HOPS_L = [[2, 3], [1, 4], [2, 2], [1, 3]], HOPS_R = [[4, 5], [3, 6], [5, 5], [4, 6]];
@@ -1742,7 +1744,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
     [[4, 3], [5, 2], [6, 1]].forEach((p, i) => { h += hc(p, 1 + 2 * i, 2, 4, ' w7 bb' + (i === 2 ? ' rb' : '')); });
     h += '</div>';
     h += '<div class="c3 crb a7s' + st('any7') + '" role="group" aria-label="' + esc(propLabel('any7', {})) + '"><span class="pay3 pl">4 <i>to</i> 1</span><span class="lb">Any Seven</span><span class="pay3 pr">4 <i>to</i> 1</span>' + bd('any7', 'a7') + '</div>';
-    h += '<div class="hh3">' + [11, 3, 2, 12].map(n => '<div class="c3' + st('h' + n) + '" role="group" aria-label="' + esc(propLabel('hornHigh', { high: n })) + '"><span class="hl3">HORN HIGH</span>' + diceP(CASINO[n][0], CASINO[n][1], 17) + bd('h' + n, 'm') + '</div>').join('') + '</div>';
+    h += '<div class="hh3">' + [11, 3, 2, 12].map(n => '<div class="c3' + st('h' + n) + '" role="group" aria-label="' + esc(propLabel('hornHigh', { high: n })) + '"><span class="hl3">HORN HIGH</span>' + diceP(CASINO[n][0], CASINO[n][1], 16) + bd('h' + n, 'm') + '</div>').join('') + '</div>';
     const hcell = (n, pos) => { const key = hk(CASINO[n][0], CASINO[n][1]); return '<div class="c3 hn' + st(key) + '" role="group" aria-label="' + esc(propLabel('hop', { pair: CASINO[n] })) + '">' + diceP(CASINO[n][0], CASINO[n][1], 40, true) + pay3(n === 2 || n === 12 ? 30 : 15) + bd(key, pos) + '</div>'; };
     h += '<div class="horn3">' + hcell(2, 'hl') + hcell(12, 'hr') + hcell(3, 'hl') + hcell(11, 'hr') + '<div class="plq' + st('horn') + '">HORN<br>BET' + bd('horn', 'm') + '</div>' +
       lines.map(l => '<span class="bd3 ln" style="left:' + (l.x === '0' ? '0px' : l.x) + ';top:' + l.y + '">' + chip(l.A) + '</span>').join('') + '</div>';
@@ -1826,9 +1828,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       i.style.width = Math.ceil(mCtx.measureText(i.value || i.placeholder || '0').width + 8) + 'px';
     });
   }
+  const lastLive = () => { for (let i = q.fields.length - 1; i >= 0; i--) if (!q.fields[i].skip) return i; return 0; };
   function nxLabel() {
     if (!q) return;
-    const n = q.fields.length, tx = q.answered ? t('next') : (kpIdx === n - 1 ? t('check') : t('next'));
+    const tx = q.answered ? t('next') : (kpIdx === lastLive() ? t('check') : t('next'));
     document.querySelectorAll('#fields .nx, #fields .nxl').forEach(b => { b.textContent = tx; });
   }
   function renderQuestion() {
@@ -1940,6 +1943,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   function renderFeedback(vals, oks, ok, timeout, secs) {
     const head = (timeout ? t('r_time') : ok ? t('r_ok') : t('r_no')) + streakSuffix();
     const fields = q.fields.map((f, i) => {
+      if (f.skip) return '';
       const mine = isNaN(vals[i]) ? '—' : (f.id === 'units' ? vals[i] : m(vals[i]));
       const right = f.id === 'units' ? f.ans : m(f.ans);
       return '<li class="' + (oks[i] ? 'ok' : 'no') + '"><div><span class="t">' + fieldLabel(f) + '</span><div class="calc">' + t('you') + ': ' + mine + ' · ' + t('answer') + ': ' + right + '</div></div><div class="d">' + (oks[i] ? '✓' : '✗') + '</div></li>';
@@ -2000,16 +2004,44 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       return /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? parseFloat(s) : NaN;
     });
   }
+  function noteMiss() {
+    if (q.missed) return;
+    q.missed = true;
+    if (!q.peek) { stats.total++; stats.timeSum += (Date.now() - q.start) / 1000; const c = stats.cats[q.statKey] || { t: 0, c: 0 }; c.t++; stats.cats[q.statKey] = c; if (streakOn()) stats.streak = 0; saveStats(); renderStats(); renderWeak(); }
+  }
+  /* numbers: every payout is checked on its own before moving on */
+  function numEnter() {
+    const f = q.fields[kpIdx], row = document.querySelector('.f[data-id="' + f.id + '"]');
+    const nextIdx = () => { for (let i = 0; i < q.fields.length; i++) if (!q.fields[i].skip && !q.fields[i].done) return i; return -1; };
+    if (!f.done) {
+      const v = readValues()[kpIdx];
+      if (isNaN(v)) { kpMsg = t('err_empty'); renderDock(); return; }
+      const hitAns = Math.abs(v - f.ans) < 0.005, hitAlt = f.alt != null && Math.abs(v - f.alt) < 0.005;
+      if (!hitAns && !hitAlt) {
+        noteMiss();
+        if (row) { row.classList.remove('no'); void row.offsetWidth; row.classList.add('no'); }
+        return;
+      }
+      if (!hitAns && hitAlt) {
+        f.ans = f.alt; f.sub = 'odds'; f.alt = null;
+        const nf = q.fields[kpIdx + 1]; if (nf && nf.skip) nf.skip = false;
+        const lb = row && row.querySelector('label'); if (lb) lb.textContent = fieldLabel(f);
+      }
+      f.done = true;
+      if (row) { row.classList.remove('no'); row.classList.add('ok'); }
+      const inp = document.getElementById('in-' + f.id); if (inp) inp.readOnly = true;
+    }
+    const n = nextIdx();
+    if (n >= 0) { setActive(n); return; }
+    finish(false);
+  }
   function finish(timeout) {
     if (q.answered) return;
     const vals = readValues();
-    const oks = q.fields.map((f, i) => !isNaN(vals[i]) && Math.abs(vals[i] - f.ans) < 0.005);
+    const oks = q.fields.map((f, i) => f.skip || (!isNaN(vals[i]) && Math.abs(vals[i] - f.ans) < 0.005));
     const ok = !timeout && oks.every(Boolean);
     if (!ok && !timeout) {
-      if (!q.missed) {
-        q.missed = true;
-        if (!q.peek) { stats.total++; stats.timeSum += (Date.now() - q.start) / 1000; const c = stats.cats[q.statKey] || { t: 0, c: 0 }; c.t++; stats.cats[q.statKey] = c; if (streakOn()) stats.streak = 0; saveStats(); renderStats(); renderWeak(); }
-      }
+      noteMiss();
       q.fields.forEach((f, i) => { const row = document.querySelector('.f[data-id="' + f.id + '"]'); if (row) { row.classList.remove('no'); void row.offsetWidth; if (!oks[i]) row.classList.add('no'); } });
      
       return;
@@ -2116,7 +2148,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   function pressKey(k) {
     if (!q) return;
     if (k === 'en') { enterKey(); return; }
-    if (q.answered) return;
+    if (q.answered || q.fields[kpIdx].done) return;
    
     const el = curInput(); let v = el.value.replace(',', '.');
     if (k === 'clr') v = '';
@@ -2133,6 +2165,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   }
   function enterKey() {
     if (q.answered) { newQuestion(); return; }
+    if (q.trainer === 'numbers') { numEnter(); return; }
     if (kpIdx < q.fields.length - 1) { setActive(kpIdx + 1); return; }
     const vals = readValues(), bad = vals.findIndex(isNaN);
     if (bad >= 0) { setActive(bad); kpMsg = t('err_empty'); renderDock(); return; }
@@ -2245,7 +2278,20 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
     if (calm) { skipNow(); return; }
     cubeRoll(d);
   }
-  $('#dice').addEventListener('click', rollSkip);
+  let dHold = null, dLong = false;
+  const dToast = msg => { const el = document.createElement('div'); el.textContent = msg; el.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);transform:translateX(-50%);z-index:99999;background:#7be0a8;color:#08140d;font:600 14px system-ui,sans-serif;padding:8px 16px;border-radius:16px;pointer-events:none'; document.body.appendChild(el); setTimeout(() => el.remove(), 1500); };
+  $('#dice').addEventListener('pointerdown', () => { dLong = false; clearTimeout(dHold); dHold = setTimeout(() => { dLong = true; }, 550); });
+  $('#dice').addEventListener('pointerup', () => {
+    clearTimeout(dHold);
+    if (!dLong) return;
+    const on = settings.shake !== 'on'; settings.shake = on ? 'on' : 'off'; saveSettings();
+    if (on) { try { if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') DeviceMotionEvent.requestPermission().catch(() => {}); } catch (x) { /* ignore */ } }
+    const fr = settings.lang === 'fr';
+    dToast(fr ? (on ? 'Secouer : activé' : 'Secouer : désactivé') : (on ? 'Shake: on' : 'Shake: off'));
+  });
+  $('#dice').addEventListener('pointercancel', () => { clearTimeout(dHold); dLong = false; });
+  $('#dice').addEventListener('contextmenu', e => e.preventDefault());
+  $('#dice').addEventListener('click', () => { if (dLong) { dLong = false; return; } rollSkip(); });
   /* shake the phone to roll (off by default) */
   let shakeAt = 0;
   document.addEventListener('click', e => {
@@ -2384,13 +2430,54 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   ['gesturestart','gesturechange','gestureend'].forEach(n => document.addEventListener(n, e => e.preventDefault()));
   document.addEventListener('dblclick', e => e.preventDefault());
   document.addEventListener('selectstart', e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.nodeName)) e.preventDefault(); });
-  $('#upd').addEventListener('click', async () => {
+  /* ---------- update check ---------- */
+  const APP = JSON.parse($('#appLog').textContent);
+  const updBar = document.createElement('div'); updBar.id = 'updBar'; updBar.hidden = true; document.body.appendChild(updBar);
+  let updDismissed = 0;
+  async function applyUpdate() {
     try {
       if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
       if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
     } catch (e) {}
     location.reload();
+  }
+  function showUpd(mode, log) {
+    const title = mode === 'new' ? t('upd_new') + ' · v' + log.ver : mode === 'latest' ? t('upd_latest') + ' · v' + log.ver : t('upd_fail');
+    const items = log ? (log[settings.lang] || log.en) : [];
+    updBar.innerHTML = '<p class="ut">' + esc(title) + '</p><ul class="ul" hidden>' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><div class="ub">' +
+      (mode === 'new' ? '<button type="button" class="go">' + t('upd_now') + '</button><button type="button" class="lt">' + t('upd_later') + '</button>' : '<button type="button" class="lt">' + t('upd_ok') + '</button>') +
+      (log ? '<button type="button" class="wn">' + t('upd_whats') + '</button>' : '') + '</div>';
+    updBar.hidden = false;
+    const g = s => updBar.querySelector(s);
+    if (g('.go')) g('.go').addEventListener('click', applyUpdate);
+    g('.lt').addEventListener('click', () => { updBar.hidden = true; if (mode === 'new') updDismissed = log.ver; });
+    if (g('.wn')) g('.wn').addEventListener('click', () => { const u = g('.ul'); u.hidden = !u.hidden; });
+  }
+  let updBusy = false;
+  async function checkUpdate(silent) {
+    if (updBusy) return; updBusy = true;
+    let doc = null;
+    try {
+      const r = await fetch('index.html?chk=' + Date.now(), { cache: 'reload' });
+      if (!r.ok) throw 0;
+      const el = new DOMParser().parseFromString(await r.text(), 'text/html').getElementById('appLog');
+      doc = JSON.parse(el.textContent);
+    } catch (e) { doc = null; }
+    updBusy = false;
+    if (!doc) { if (!silent) showUpd('fail'); return; }
+    if (doc.ver > APP.ver) { if (silent && updDismissed === doc.ver) return; showUpd('new', doc); }
+    else if (!silent) showUpd('latest', APP);
+  }
+  $('#upd').addEventListener('click', async () => {
+    const b = $('#upd'); b.disabled = true; b.textContent = t('upd_checking');
+    await checkUpdate(false);
+    b.disabled = false; b.textContent = t('upd');
   });
+  if (/^https?:$/.test(location.protocol)) {
+    let lastChk = 0;
+    const auto = () => { if (document.visibilityState === 'visible' && Date.now() - lastChk > 60000) { lastChk = Date.now(); checkUpdate(true); } };
+    setTimeout(auto, 2500); document.addEventListener('visibilitychange', auto);
+  }
   $('#reset').addEventListener('click', () => {
     const btn = $('#reset');
     if (!resetArmed) {
@@ -2443,7 +2530,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
     h += grpHTML(t('set_mode'), segHTML('mode', [['free', t('mode_free')], ['streak', t('mode_streak')]]));
     if (tr === 'layout') h += grpHTML(t('set_layout_mode'), segHTML('layoutMode', [['steps', t('mode_steps')], ['total', t('mode_total')]]));
     if (tr === 'numbers') h += grpHTML(t('set_players'), segHTML('players', [[0, t('pl_random')]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => [v, String(v)]))));
-    if (tr === 'numbers') h += grpHTML(t('set_pay_mode'), segHTML('payMode', [['total', t('pay_total')], ['steps', t('pay_steps')]]));
+    if (tr === 'numbers') h += grpHTML(t('set_pay_mode'), segHTML('payMode', [['default', t('pay_default')], ['total', t('pay_total')], ['steps', t('pay_steps')]]));
     h += grpHTML(t('set_kinds'), '<div class="chips">' + KINDS[tr].map(k => '<button type="button" class="tog" data-cat="' + k + '" aria-pressed="' + !!settings.cats[k] + '">' + kindName(k) + '</button>').join('') + '</div>');
     h += lookHTML();
     h += '<p class="note">' + t('set_note') + '</p>';
@@ -2488,6 +2575,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
       const k = b.getAttribute('data-tr');
       b.querySelector('b').textContent = t('tab_' + k);
       b.querySelector('span').textContent = t('home_' + k + '_d');
+      if (k === 'layout') { let e = b.querySelector('.soon'); if (!e) { e = document.createElement('em'); e.className = 'soon'; b.querySelector('span').after(e); } e.textContent = t('soon'); }
     });
     $('#backTxt').textContent = t('back'); $('#back').setAttribute('aria-label', t('back_aria'));
     $('#gear').setAttribute('aria-label', t('gear')); $('#gear').setAttribute('title', t('gear'));
@@ -2665,5 +2753,31 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
   route();
 })();
 </script>
+<style>.pb3 .hh3 .hl3{font-family:'TblNumR','Bitter',serif!important;font-weight:400!important;-webkit-text-stroke:.3px currentColor!important}</style><style>.pb3 .hh3 .hl3{font-size:11px!important;-webkit-text-stroke:.15px currentColor!important}</style><style>.pb3 .hh3 .c3.c3{height:42px!important;padding-bottom:3.5px!important;padding-top:0!important;box-sizing:border-box}</style>
+<style>.pb3 .horn3 .hn .pay3{-webkit-text-stroke:.12px currentColor!important}</style>
+<style>.pb3 .hh3 .hl3{display:inline-block;transform:translateY(-.64px) scaleY(.88)!important;transform-origin:50% 50%}</style>
+<style>.pb3 .hh3 .hl3{position:relative;top:0}</style>
+<style>.pb3 .hop3>.c3.w7:nth-child(17).c3{border-bottom-left-radius:8px!important}.pb3 .hop3>.c3.w7.rb.rb{border-bottom-right-radius:8px!important}</style>
+<style>.pb3 .crb.a7s.a7s{border-top-left-radius:8px!important;border-top-right-radius:8px!important}.pb3 .two3 .c3.lbb:first-child{border-bottom-left-radius:8px!important}.pb3 .two3 .c3.lbb:last-child{border-bottom-right-radius:8px!important}</style>
+<style>#dice>svg{transform:scale(1.091)}</style>
+<style>#sheetFb .sgrab{order:-2}#sheetFb #goNext{order:-1;margin:12px 0 0}#sheetFb .sbody{order:0;margin-top:12px}</style>
+<style>#sheetFb #goNext{height:65px;font-size:22px;font-weight:700;border-radius:12px}#sheetFb .fb{padding:10px 16px}#sheetFb .fb h2{font-size:18px}</style>
+<style>.pb3 .bd3 .chip,.pb3 .horn3 .bd3 .chip,.pb3 .crb .bd3 .chip,.pb3 .hh3 .bd3 .chip,.pb3 .two3 .bd3 .chip,.pb3 .hop3 .bd3 .chip{width:32.95px!important;height:32.95px!important}</style>
+
+<style>.pb3 .hh3 .c3.c3{height:35.1px!important;padding-bottom:2.4px!important}.pb3 .hh3 .hl3{font-size:10px!important}</style><style>.pb3 .hop3{grid-template-rows:repeat(4,35.1px)!important}.pb3 .crb{height:27.97px!important}.pb3 .two3 .lbb{height:27.97px!important}.pb3 .horn3 .hn{height:65.8px!important}.pb3 .crb.a7s{margin-top:17.6px!important}</style><style>.pb3 .c3:not(.on):not(.red){border-width:2.5px}.pb3 .hh3 .c3:not(:first-child){margin-left:-2.5px}.pb3 .horn3 .hn:nth-child(2n){margin-left:-2.5px}.pb3 .horn3 .hn:nth-child(n+3){margin-top:-2.5px}</style>
+<style>#dice{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}</style>
+<style>#updBar{position:fixed;left:12px;right:12px;top:max(10px,env(safe-area-inset-top,0px));z-index:9999;background:var(--field);color:var(--ink);border:1.5px solid var(--accent);border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.35);display:grid;gap:8px}
+#updBar[hidden]{display:none}
+#updBar .ut{margin:0;font:700 15px/1.25 var(--body)}
+#updBar .ul{margin:0;padding-left:20px;display:grid;gap:5px;font:500 13.5px/1.35 var(--body);color:var(--muted)}
+#updBar .ub{display:flex;gap:8px;flex-wrap:wrap}
+#updBar button{height:36px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--body)}
+#updBar .go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#updBar .wn{margin-left:auto;border-color:transparent;color:var(--accent)}
+.mbtn .soon{grid-column:1;justify-self:start;margin-top:6px;font:700 11px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-style:normal}
+.mbtn:has(.soon) i{grid-row:1 / -1}
+@keyframes shk{0%,100%{translate:0}8%{translate:-4.5px}16%{translate:4.5px}24%{translate:-4.5px}32%{translate:4.5px}40%{translate:-3.75px}48%{translate:3.75px}56%{translate:-3px}64%{translate:3px}72%{translate:-2.25px}80%{translate:2.25px}90%{translate:-1.2px}}
+.f.no .money{animation:shk .38s linear!important}
+</style>
 </body>
 </html>
